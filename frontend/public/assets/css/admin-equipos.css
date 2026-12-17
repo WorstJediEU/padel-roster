@@ -1,0 +1,1297 @@
+/* =========================================
+   PADEL ROSTER
+   15.3.2 - GESTIÓN DE EQUIPOS
+   ========================================= */
+
+
+/* =========================================
+   CONTENEDORES PRINCIPALES
+   ========================================= */
+
+#teamsListView,
+#teamsContent,
+#teamCreateView {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+#panelEquipos [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   TÍTULOS
+   ========================================= */
+
+.teams-title {
+    margin: 0;
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+.team-primary-button,
+.team-secondary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.team-primary-button {
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+}
+
+.team-primary-button:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.team-secondary-button {
+    background-color: transparent;
+    border-color: var(--brand-card-accent);
+    color: var(--brand-card-accent);
+}
+
+.team-secondary-button:hover:not(:disabled) {
+    background-color: rgba(128, 128, 128, 0.1);
+}
+
+.team-primary-button:disabled,
+.team-secondary-button:disabled {
+    background-color: #292929;
+    border-color: #404040;
+    color: #888888;
+    cursor: not-allowed;
+}
+
+.team-text-button {
+    align-self: flex-start;
+
+    min-height: 44px;
+    padding: 6px 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--brand-card-accent);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.team-text-button:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.team-text-button:disabled {
+    color: #888888;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   CONTADORES
+   ========================================= */
+
+.teams-counters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.team-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 0;
+    min-height: 84px;
+    padding: 12px 4px;
+
+    background-color: #151515;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.team-counter:hover {
+    background-color: #252525;
+}
+
+.team-counter.is-active {
+    background-color: #292929;
+    border-color: var(--brand-card-accent);
+}
+
+.team-counter strong {
+    color: var(--color-white);
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.team-counter.is-active strong {
+    color: var(--brand-card-accent);
+}
+
+.team-counter span {
+    color: var(--color-gray);
+    font-size: 11px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   BUSCADOR Y FILTROS
+   ========================================= */
+
+.teams-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.teams-filters label {
+    color: var(--color-gray);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.teams-results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    color: var(--color-gray);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CAMPOS DE FORMULARIO
+   ========================================= */
+
+.team-input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+
+    background-color: #151515;
+    color: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    color-scheme: dark;
+}
+
+.team-input::placeholder {
+    color: #999999;
+}
+
+.team-input:focus {
+    border-color: var(--brand-card-accent);
+    outline: 2px solid var(--brand-card-accent);
+    outline-offset: 2px;
+}
+
+.team-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   LISTADO DE EQUIPOS
+   ========================================= */
+
+.teams-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.team-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background-color: #151515;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.team-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.team-card-name {
+    flex: 1;
+    min-width: 100px;
+
+    margin: 0;
+
+    color: var(--color-white);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+button.team-card-name {
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    color: var(--brand-card-accent);
+
+    font-family: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+button.team-card-name:hover {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   ESTADOS DE LOS EQUIPOS
+   ========================================= */
+
+.team-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.team-status.activo {
+    background-color: #163A24;
+    color: #70D98B;
+}
+
+.team-status.pendiente {
+    background-color: #3D3400;
+    color: #FFD600;
+}
+
+
+/* =========================================
+   INFORMACIÓN DEL EQUIPO
+   ========================================= */
+
+.team-card-type {
+    margin: 0;
+    color: var(--color-gray);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.team-card-schedule {
+    margin: 0;
+    color: var(--color-gray);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.team-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+/* =========================================
+   OCUPACIÓN DE JUGADORES Y CAPITANES
+   ========================================= */
+
+.team-capacity {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.team-capacity-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--color-gray);
+    font-size: 13px;
+}
+
+.team-capacity-value {
+    color: var(--color-white);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.team-capacity-value.is-full {
+    color: #FF7070;
+}
+
+.team-progress {
+    width: 100%;
+    height: 6px;
+
+    overflow: hidden;
+
+    background-color: #353535;
+    border-radius: 999px;
+}
+
+.team-progress-fill {
+    height: 100%;
+    max-width: 100%;
+
+    background-color: var(--brand-card-accent);
+    border-radius: inherit;
+
+    transition: width 0.2s ease;
+}
+
+.team-progress.is-full .team-progress-fill {
+    background-color: #FF7070;
+}
+
+
+/* =========================================
+   FORMULARIO DE CREACIÓN
+   ========================================= */
+
+.team-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background-color: #151515;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.team-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.team-form-group label,
+.team-type-fieldset legend {
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.team-form-help {
+    margin: 0;
+    color: var(--color-gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   SELECTOR DE TIPO DE EQUIPO
+   ========================================= */
+
+.team-type-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.team-type-fieldset legend {
+    margin-bottom: 10px;
+}
+
+.team-type-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+.team-type-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px;
+
+    background-color: #1C1C1C;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    color: var(--color-white);
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.team-type-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+
+    accent-color: var(--brand-primary);
+
+    cursor: pointer;
+}
+
+.team-type-option:has(input:checked) {
+    background-color: #292929;
+    border-color: var(--brand-card-accent);
+}
+
+.team-type-option:has(input:disabled) {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.team-type-option input:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   MENSAJES
+   ========================================= */
+
+.teams-message {
+    margin: 0;
+
+    color: var(--color-gray);
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.teams-message:empty {
+    display: none;
+}
+
+.teams-message.error,
+.teams-message.is-error {
+    color: #FF7070;
+}
+
+.teams-message.success,
+.teams-message.is-success {
+    color: #70D98B;
+}
+
+#teamsActionMessage:not(:empty) {
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+#teamsActionMessage.success,
+#teamsActionMessage.is-success {
+    background-color: #163A24;
+    border-color: #28633A;
+}
+
+#teamsActionMessage.error,
+#teamsActionMessage.is-error {
+    background-color: #351D1D;
+    border-color: #991B1B;
+}
+
+
+/* =========================================
+   LISTADO VACÍO
+   ========================================= */
+
+.teams-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 120px;
+    padding: 20px;
+
+    background-color: #151515;
+
+    border: 1px dashed var(--color-border);
+    border-radius: 10px;
+
+    color: var(--color-gray);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
+.team-primary-button:focus-visible,
+.team-secondary-button:focus-visible,
+.team-text-button:focus-visible,
+.team-counter:focus-visible,
+button.team-card-name:focus-visible,
+.team-type-option input:focus-visible {
+    outline: 2px solid var(--brand-card-accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   SMARTPHONES PEQUEÑOS
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    .teams-counters {
+        gap: 5px;
+    }
+
+    .team-counter {
+        min-height: 76px;
+        padding: 10px 3px;
+    }
+
+    .team-counter strong {
+        font-size: 23px;
+    }
+
+    .team-counter span {
+        font-size: 10px;
+    }
+
+    .team-card,
+    .team-form {
+        padding: 12px;
+    }
+
+    .team-card-name {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   TABLETS Y ESCRITORIO
+   ========================================= */
+
+@media (min-width: 768px) {
+
+    #teamsListView,
+    #teamsContent,
+    #teamCreateView {
+        gap: 24px;
+    }
+
+    .teams-title {
+        font-size: 18px;
+    }
+
+    .teams-counters {
+        gap: 14px;
+    }
+
+    .team-counter {
+        min-height: 100px;
+    }
+
+    .team-counter strong {
+        font-size: 32px;
+    }
+
+    .team-counter span {
+        font-size: 13px;
+    }
+
+    .team-card {
+        padding: 20px;
+    }
+
+    .team-card-name {
+        font-size: 17px;
+    }
+
+    .team-form {
+        padding: 24px;
+    }
+
+    .team-type-options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .team-type-option {
+        justify-content: center;
+    }
+
+    #createTeamButton,
+    #submitCreateTeamButton,
+    #retryTeamsButton {
+        align-self: flex-start;
+        width: auto;
+        min-width: 180px;
+    }
+
+    .teams-results {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCCIÓN DE ANIMACIONES
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .team-progress-fill {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   15.4.2 - FICHA INDIVIDUAL DEL EQUIPO
+   ========================================= */
+
+
+/* =========================================
+   CONTENEDORES PRINCIPALES
+   ========================================= */
+
+#teamDetailView,
+#teamDetailContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* =========================================
+   CABECERA DE LA FICHA
+   ========================================= */
+
+.team-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#teamDetailName {
+    flex: 1;
+    min-width: 100px;
+
+    margin: 0;
+
+    color: var(--color-white);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SECCIONES DE LA FICHA
+   ========================================= */
+
+.team-detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background-color: #151515;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.team-detail-section-title {
+    margin: 0;
+
+    color: var(--color-white);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.team-detail-empty {
+    margin: 0;
+    padding: 16px;
+
+    background-color: #1C1C1C;
+
+    border: 1px dashed var(--color-border);
+    border-radius: 10px;
+
+    color: var(--color-gray);
+
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =========================================
+   OCUPACIÓN DEL EQUIPO
+   ========================================= */
+
+#teamDetailOccupancy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#teamDetailOccupancy:empty {
+    display: none;
+}
+
+
+/* =========================================
+   LISTADO DE JUGADORES
+   ========================================= */
+
+.team-detail-players {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.team-detail-players:empty {
+    display: none;
+}
+
+.team-player-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 12px;
+
+    background-color: #1C1C1C;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.team-player-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+
+    min-width: 100px;
+}
+
+.team-player-name {
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 28px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--brand-card-accent);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+}
+
+.team-player-name:hover {
+    text-decoration: none;
+}
+
+.team-player-name:disabled {
+    color: #888888;
+    cursor: not-allowed;
+}
+
+.team-player-gender {
+    color: var(--color-gray);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.team-player-captain {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    flex-shrink: 0;
+
+    padding: 5px 9px;
+
+    background-color: #292929;
+
+    border: 1px solid var(--brand-card-accent);
+    border-radius: 20px;
+
+    color: var(--brand-card-accent);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.team-player-captain svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   COMPETICIONES
+   ========================================= */
+
+.team-detail-competitions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.team-detail-competitions:empty {
+    display: none;
+}
+
+.team-competition-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 12px;
+
+    background-color: #1C1C1C;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.team-competition-name {
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.team-competition-info {
+    color: var(--color-gray);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   VALIDACIONES DE EDICIÓN
+   ========================================= */
+
+#editTeamTypeMessage {
+    margin-top: 10px;
+}
+
+.team-form-help.is-error {
+    color: #FF7070;
+}
+
+.team-form-help.is-warning {
+    color: #FFD600;
+}
+
+.team-input.is-invalid {
+    border-color: #FF7070;
+}
+
+.team-input.is-invalid:focus {
+    outline-color: #FF7070;
+}
+
+.team-type-option.is-unavailable {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   GUARDAR CAMBIOS
+   ========================================= */
+
+.team-detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#teamDetailChangesMessage.is-warning {
+    color: #FFD600;
+}
+
+
+/* =========================================
+   ELIMINACIÓN DEL EQUIPO
+   ========================================= */
+
+.team-delete-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.team-delete-button,
+.team-danger-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    border: 1px solid #FF7070;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.team-delete-button {
+    background-color: transparent;
+    color: #FF7070;
+}
+
+.team-delete-button:hover:not(:disabled) {
+    background-color: #351D1D;
+}
+
+.team-danger-button {
+    background-color: #B91C1C;
+    border-color: #B91C1C;
+    color: #FFFFFF;
+}
+
+.team-danger-button:hover:not(:disabled) {
+    background-color: #991B1B;
+    border-color: #991B1B;
+}
+
+.team-delete-button:disabled,
+.team-danger-button:disabled {
+    background-color: #292929;
+    border-color: #404040;
+    color: #888888;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   VENTANA DE CONFIRMACIÓN
+   ========================================= */
+
+.team-delete-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 440px;
+    max-height: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    overflow-y: auto;
+
+    background-color: #1C1C1C;
+
+    border: 1px solid #404040;
+    border-radius: 16px;
+
+    color: var(--color-white);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.team-delete-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.team-delete-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 24px;
+}
+
+.team-delete-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+
+    width: 60px;
+    height: 60px;
+
+    background-color: #351D1D;
+    border-radius: 50%;
+
+    color: #FF7070;
+}
+
+#deleteTeamDialogTitle {
+    margin: 0;
+
+    color: var(--color-white);
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+#deleteTeamDialogDescription {
+    margin: 0;
+
+    color: var(--color-gray);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.team-delete-dialog-target {
+    padding: 14px;
+
+    background-color: #151515;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+#deleteTeamDialogName {
+    color: var(--color-white);
+    font-size: 15px;
+}
+
+#deleteTeamDialogWarning {
+    margin: 0;
+    padding: 12px;
+
+    background-color: #351D1D;
+
+    border: 1px solid #991B1B;
+    border-radius: 8px;
+
+    color: #FF9B9B;
+
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.team-delete-dialog-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
+.team-player-name:focus-visible,
+.team-delete-button:focus-visible,
+.team-danger-button:focus-visible {
+    outline: 2px solid var(--brand-card-accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   SMARTPHONES PEQUEÑOS
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    #teamDetailName {
+        font-size: 18px;
+    }
+
+    .team-detail-section {
+        padding: 12px;
+    }
+
+    .team-player-row {
+        padding: 10px;
+    }
+
+    .team-delete-dialog-content {
+        padding: 16px;
+    }
+
+    .team-delete-dialog-actions {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   TABLETS Y ESCRITORIO
+   ========================================= */
+
+@media (min-width: 768px) {
+
+    #teamDetailView,
+    #teamDetailContent {
+        gap: 24px;
+    }
+
+    #teamDetailName {
+        font-size: 24px;
+    }
+
+    .team-detail-section {
+        padding: 24px;
+    }
+
+    .team-detail-section-title {
+        font-size: 16px;
+    }
+
+    .team-player-row {
+        padding: 16px;
+    }
+
+    .team-player-name {
+        font-size: 15px;
+    }
+
+    #saveTeamChangesButton,
+    #deleteTeamButton,
+    #retryTeamDetailButton {
+        align-self: flex-start;
+        width: auto;
+        min-width: 180px;
+    }
+
+}

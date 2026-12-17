@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   viewport-fit=cover">
+
+    <title>Dashboard | Padel Roster</title>
+
+    <link rel="stylesheet"
+          href="/assets/css/styles.css">
+
+    <link rel="stylesheet"
+          href="/assets/css/layout.css">
+
+    <link rel="stylesheet"
+          href="/assets/css/dashboard.css">
+
+</head>
+
+<body class="private-layout">
+
+
+    <!-- CABECERA COMÚN -->
+
+    <header id="privateHeader"
+            class="private-header">
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="private-main">
+
+        <div class="dashboard-container">
+
+
+            <!-- MENSAJE DE CARGA GENERAL -->
+
+            <p id="dashboardMessage"
+               class="form-message"
+               role="status">
+
+                Cargando información...
+
+            </p>
+
+
+            <!-- CONTENIDO DEL DASHBOARD -->
+
+            <div id="dashboardContent"
+                 class="dashboard-content"
+                 hidden>
+
+
+                <!-- ================================= -->
+                <!-- RANKING                           -->
+                <!-- ================================= -->
+
+                <section class="dashboard-panel dashboard-ranking"
+                         aria-labelledby="dashboardRankingTitle">
+
+                    <div class="dashboard-panel-header">
+
+                        <h2 id="dashboardRankingTitle"
+                            class="dashboard-panel-title">
+
+                            Tu posición actual
+
+                        </h2>
+
+                        <a href="/ranking"
+                           class="dashboard-panel-link">
+
+                            Ver clasificación
+                            <span aria-hidden="true">→</span>
+
+                        </a>
+
+                    </div>
+
+                    <div class="dashboard-ranking-content">
+
+                        <div class="dashboard-ranking-icon"
+                             aria-hidden="true">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="42"
+                                 height="42"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M8 21h8"/>
+                                <path d="M12 17v4"/>
+                                <path d="M7 4h10v7a5 5 0 0 1-10 0z"/>
+                                <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+                                <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="dashboard-ranking-info">
+
+                            <p class="dashboard-ranking-value">
+
+                                Próximamente
+
+                            </p>
+
+                            <p class="dashboard-ranking-description">
+
+                                Consulta tu posición y estadísticas.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- MIS EQUIPOS                       -->
+                <!-- ================================= -->
+
+                <section class="dashboard-panel dashboard-club"
+                        aria-labelledby="dashboardClubTitle">
+
+                    <div class="dashboard-panel-header">
+
+                        <h2 id="dashboardClubTitle"
+                            class="dashboard-panel-title">
+
+                            Mis equipos
+
+                        </h2>
+
+                        <span id="playerStatus"
+                            class="status-badge">
+
+                            -
+
+                        </span>
+
+                    </div>
+
+                    <div class="dashboard-club-teams">
+
+                        <ul id="dashboardTeamsList"
+                            class="dashboard-teams-list"
+                            hidden>
+                        </ul>
+
+                        <p id="teamsMessage"
+                        class="dashboard-empty-message">
+
+                            Cargando equipos...
+
+                        </p>
+
+                    </div>
+
+                    <p id="statusDescription"
+                    class="dashboard-status-description">
+                    </p>
+
+                </section>
+
+                
+
+
+                <!-- ================================= -->
+                <!-- ACCIONES PENDIENTES               -->
+                <!-- ================================= -->
+
+                <section class="dashboard-panel dashboard-actions"
+                         aria-labelledby="dashboardActionsTitle">
+
+                    <div class="dashboard-panel-header">
+
+                        <h2 id="dashboardActionsTitle"
+                            class="dashboard-panel-title">
+
+                            Acciones pendientes
+
+                        </h2>
+
+                        <span id="dashboardActionsCount"
+                              class="dashboard-actions-count"
+                              hidden>
+                        </span>
+
+                    </div>
+
+                    <p id="dashboardActionsMessage"
+                       class="dashboard-empty-message"
+                       role="status">
+
+                        Cargando acciones pendientes...
+
+                    </p>
+
+                    <div id="dashboardActionsList"
+                         class="dashboard-actions-list"
+                         hidden>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- GESTIÓN DE EVENTOS                -->
+                <!-- ================================= -->
+
+                <section id="dashboardManagement"
+                         class="dashboard-panel dashboard-management"
+                         aria-labelledby="dashboardManagementTitle"
+                         hidden>
+
+                    <div class="dashboard-panel-header">
+
+                        <h2 id="dashboardManagementTitle"
+                            class="dashboard-panel-title">
+
+                            Gestión de eventos
+
+                        </h2>
+
+                    </div>
+
+                    <p id="dashboardManagementMessage"
+                       class="dashboard-empty-message"
+                       role="status">
+
+                        Cargando eventos...
+
+                    </p>
+
+                    <div id="dashboardManagementList"
+                         class="dashboard-management-list"
+                         hidden>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- PRÓXIMOS EVENTOS                  -->
+                <!-- ================================= -->
+
+                <section class="dashboard-panel dashboard-upcoming"
+                         aria-labelledby="dashboardUpcomingTitle">
+
+                    <div class="dashboard-panel-header">
+
+                        <h2 id="dashboardUpcomingTitle"
+                            class="dashboard-panel-title">
+
+                            Próximos eventos
+
+                        </h2>
+
+                        <a href="/calendario"
+                           class="dashboard-panel-link">
+
+                            Calendario
+                            <span aria-hidden="true">→</span>
+
+                        </a>
+
+                    </div>
+
+                    <p id="dashboardUpcomingMessage"
+                       class="dashboard-empty-message"
+                       role="status">
+
+                        Cargando próximos eventos...
+
+                    </p>
+
+                    <div id="dashboardUpcomingList"
+                         class="dashboard-upcoming-list"
+                         hidden>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- ERROR DE CARGA DE EVENTOS         -->
+                <!-- ================================= -->
+
+                <div id="dashboardEventsError"
+                     class="dashboard-events-error"
+                     hidden>
+
+                    <p id="dashboardEventsErrorText"
+                       role="alert">
+                    </p>
+
+                    <button id="dashboardEventsRetry"
+                            class="dashboard-retry-button"
+                            type="button">
+
+                        Reintentar
+
+                    </button>
+
+                </div>
+
+
+                <!-- ANUNCIOS DE ACCIONES -->
+
+                <p id="dashboardAnnouncement"
+                   class="dashboard-sr-only"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- MENÚ INFERIOR COMÚN -->
+
+    <nav id="bottomNav"
+         class="bottom-nav"
+         aria-label="Navegación principal">
+    </nav>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/assets/js/branding.js"></script>
+    <script src="/assets/js/layout.js"></script>
+    <script src="/assets/js/dashboard.js"></script>
+
+</body>
+
+</html>

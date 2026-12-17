@@ -1,0 +1,332 @@
+/* =========================
+   IDENTIDAD CORPORATIVA
+========================= */
+
+:root {
+
+    /* Colores por defecto de Padel Roster */
+
+    --brand-primary: #FFD600;
+    --brand-secondary: #101010;
+
+    --brand-on-primary: #101010;
+    --brand-on-secondary: #FFFFFF;
+
+    --brand-active: #FFD600;
+    --brand-content: #FFD600;
+    --brand-card-accent: #FFD600;
+    --brand-muted: #B5B5B5;
+
+    /* Dimensiones del layout */
+
+    --header-height: 76px;
+    --nav-height: 70px;
+
+}
+
+
+/* =========================
+   LAYOUT PRIVADO
+========================= */
+
+.private-layout {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.private-main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
+
+
+/* =========================
+   CABECERA PRIVADA
+========================= */
+
+.private-header {
+    flex-shrink: 0;
+    background-color: var(--brand-secondary);
+    color: var(--brand-on-secondary);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+    padding-top: env(safe-area-inset-top, 0px);
+    z-index: 100;
+}
+
+.private-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--header-height);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 20px;
+}
+
+
+/* =========================
+   AGRUPACIÓN DEL CLUB
+========================= */
+
+.header-club {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* =========================
+   LOGO DEL CLUB
+========================= */
+
+/* CONTENEDOR E INICIALES */
+
+.club-logo {
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 15px;
+    font-weight: 900;
+
+    overflow: hidden;
+
+}
+
+
+/* IMAGEN DEL CLUB */
+
+.club-logo img,
+.club-brand-image {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: inherit;
+
+}
+
+
+/* CONTENEDOR CON LOGOTIPO CARGADO */
+
+.club-logo.club-logo-loaded {
+
+    background-color: transparent;
+
+    border-radius: 0;
+
+    overflow: visible;
+
+}
+
+
+/* LOGOTIPO SIN RECORTES */
+
+.club-logo.club-logo-loaded .club-brand-image {
+
+    border-radius: 0;
+
+    object-fit: contain;
+
+}
+
+/* =========================
+   INFORMACIÓN DE USUARIO
+========================= */
+
+.header-user {
+    flex: 1;
+    min-width: 0;
+}
+
+.header-club-name {
+    color: var(--brand-active);
+    font-size: 13px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.header-greeting {
+    color: var(--brand-on-secondary);
+    font-size: 17px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   BOTÓN CERRAR SESIÓN
+========================= */
+
+.logout-button {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 8px 16px;
+    background-color: rgba(128, 128, 128, 0.15);
+    color: var(--brand-on-secondary);
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: rgba(128, 128, 128, 0.3);
+}
+
+.logout-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   MENÚ INFERIOR
+========================= */
+
+.bottom-nav {
+    flex-shrink: 0;
+    background-color: var(--brand-secondary);
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    z-index: 100;
+}
+
+.bottom-nav-inner {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: var(--nav-height);
+}
+
+.nav-item {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 4px;
+    background: transparent;
+    border: none;
+    border-top: 3px solid transparent;
+    color: var(--brand-muted);
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================
+   PESTAÑA ACTIVA
+========================= */
+
+.nav-item.active {
+    color: var(--brand-active);
+    border-top-color: var(--brand-active);
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.nav-item.active .nav-label {
+    font-weight: bold;
+}
+
+.nav-icon {
+    width: 23px;
+    height: 23px;
+}
+
+.nav-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.nav-label {
+    font-size: 11px;
+}
+
+.nav-item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nav-item:focus-visible,
+.logout-button:focus-visible {
+    outline: 2px solid var(--brand-active);
+    outline-offset: -3px;
+}
+
+
+/* =========================
+   VISIBILIDAD
+========================= */
+
+.private-layout [hidden] {
+    display: none !important;
+}
+
+
+/* =========================
+   ESCRITORIO
+========================= */
+
+@media (min-width: 768px) {
+
+    :root {
+        --header-height: 84px;
+        --nav-height: 76px;
+    }
+
+    .private-header-inner {
+        padding: 16px 40px;
+    }
+
+    .club-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .header-greeting {
+        font-size: 20px;
+    }
+
+    .nav-label {
+        font-size: 13px;
+    }
+
+    .nav-icon {
+        width: 25px;
+        height: 25px;
+    }
+
+}

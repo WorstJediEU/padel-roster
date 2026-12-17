@@ -1,0 +1,1762 @@
+/* ========================================
+   DASHBOARD - VARIABLES Y CONTENEDOR
+======================================== */
+
+.dashboard-container {
+
+    --dashboard-surface: #1C1C1C;
+    --dashboard-item-surface: #252525;
+    --dashboard-border: #353535;
+    --dashboard-text: #FFFFFF;
+    --dashboard-muted: #B5B5B5;
+
+    --dashboard-success: #70D98B;
+    --dashboard-warning: #E9C46A;
+    --dashboard-error: #FF7070;
+
+    --dashboard-whatsapp: #25D366;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 16px 12px 24px;
+
+    color: var(--dashboard-text);
+
+}
+
+.dashboard-content {
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    min-width: 0;
+
+}
+
+.dashboard-container [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ========================================
+   PANELES GENERALES
+======================================== */
+
+.dashboard-panel {
+
+    min-width: 0;
+
+    padding: 16px;
+
+    background-color: var(--dashboard-surface);
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: 14px;
+
+}
+
+.dashboard-panel-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px 12px;
+
+    margin-bottom: 16px;
+
+}
+
+.dashboard-panel-title {
+
+    color: var(--brand-card-accent);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.4;
+    letter-spacing: 0.6px;
+
+    text-transform: uppercase;
+
+}
+
+.dashboard-panel-link {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    min-height: 44px;
+
+    color: var(--brand-card-accent);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+.dashboard-panel-link:hover {
+
+    text-decoration: underline;
+
+}
+
+.dashboard-panel-link span {
+
+    font-size: 16px;
+
+}
+
+
+/* ========================================
+   RANKING
+======================================== */
+
+.dashboard-ranking-content {
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 4px 0 8px;
+
+}
+
+.dashboard-ranking-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    flex-shrink: 0;
+
+    color: var(--brand-card-accent);
+
+    background-color: var(--dashboard-item-surface);
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: 14px;
+
+}
+
+.dashboard-ranking-icon svg {
+
+    display: block;
+
+    width: 38px;
+    height: 38px;
+
+}
+
+.dashboard-ranking-info {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.dashboard-ranking-value {
+
+    margin-bottom: 6px;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-ranking-description {
+
+    color: var(--dashboard-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+}
+
+
+/* ========================================
+   MI CLUB
+======================================== */
+
+.dashboard-club-teams {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.dashboard-teams-list {
+
+    display: flex;
+    flex-direction: column;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+.dashboard-team-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 12px 0;
+
+}
+
+.dashboard-team-item + .dashboard-team-item {
+
+    border-top: 1px solid var(--dashboard-border);
+
+}
+
+.dashboard-team-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    color: var(--brand-card-accent);
+
+}
+
+.dashboard-team-icon svg {
+
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+}
+
+.dashboard-team-name {
+
+    flex: 1;
+    min-width: 0;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-team-role {
+
+    flex-shrink: 0;
+
+    color: var(--dashboard-muted);
+
+    font-size: 12px;
+
+}
+
+.dashboard-team-role.capitan {
+
+    color: var(--brand-card-accent);
+
+    font-weight: bold;
+
+}
+
+
+/* ========================================
+   ESTADO DEL JUGADOR
+======================================== */
+
+.dashboard-container .status-badge {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background-color: var(--dashboard-item-surface);
+    color: var(--dashboard-muted);
+
+    font-size: 11px;
+    font-weight: bold;
+
+    line-height: 1.3;
+
+}
+
+.dashboard-container .status-badge.activo {
+
+    background-color: #163A24;
+    color: var(--dashboard-success);
+
+}
+
+.dashboard-container .status-badge.pendiente {
+
+    background-color: #3D3400;
+    color: var(--dashboard-warning);
+
+}
+
+.dashboard-container #statusDescription {
+
+    margin-top: 12px;
+
+    color: var(--dashboard-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+}
+
+.dashboard-container #statusDescription:empty {
+
+    display: none;
+
+}
+
+
+/* ========================================
+   MENSAJES Y ESTADOS VACÍOS
+======================================== */
+
+.dashboard-empty-message {
+
+    padding: 12px 0;
+
+    color: var(--dashboard-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-empty-message:empty {
+
+    display: none;
+
+}
+
+.dashboard-container #dashboardMessage {
+
+    padding: 20px 0;
+
+}
+
+
+/* ========================================
+   CONTENEDORES DE EVENTOS
+======================================== */
+
+.dashboard-actions-list,
+.dashboard-management-list,
+.dashboard-upcoming-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 0;
+
+}
+
+
+/* ========================================
+   ACCIONES PENDIENTES
+======================================== */
+
+.dashboard-actions-count {
+
+    color: var(--dashboard-muted);
+
+    font-size: 12px;
+
+}
+
+.dashboard-action-item {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 12px 0;
+
+}
+
+.dashboard-action-item + .dashboard-action-item {
+
+    border-top: 1px solid var(--dashboard-border);
+
+}
+
+.dashboard-action-info {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 5px;
+
+}
+
+.dashboard-event-title {
+
+    color: var(--dashboard-text);
+
+    font-size: 14px;
+    font-weight: bold;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-event-meta {
+
+    color: var(--dashboard-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-event-availability {
+
+    color: var(--dashboard-success);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+}
+
+.dashboard-action-buttons {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    gap: 6px;
+
+}
+
+
+/* ========================================
+   BOTONES DE ACCIONES PENDIENTES
+======================================== */
+
+.dashboard-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 8px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+}
+
+.dashboard-button-primary {
+
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+
+}
+
+.dashboard-button-secondary {
+
+    background-color: transparent;
+
+    color: var(--dashboard-text);
+
+    border-color: #666666;
+
+}
+
+.dashboard-button-secondary:hover {
+
+    background-color: var(--dashboard-item-surface);
+
+}
+
+.dashboard-button-primary:hover {
+
+    filter: brightness(0.9);
+
+}
+
+
+/* ========================================
+   GESTIÓN DE EVENTOS
+======================================== */
+
+.dashboard-management-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 12px;
+
+    background-color: var(--dashboard-item-surface);
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: 12px;
+
+    position: relative;
+
+}
+
+.dashboard-management-link {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 7px;
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+/*
+   Amplía la superficie del enlace a toda
+   la tarjeta sin incluir el botón Compartir.
+*/
+
+.dashboard-management-link::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 12px;
+
+    z-index: 1;
+
+}
+
+.dashboard-management-item:focus-within {
+
+    border-color: var(--brand-card-accent);
+
+}
+
+.dashboard-management-top {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+}
+
+.dashboard-event-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    line-height: 1.4;
+    letter-spacing: 0.4px;
+
+    text-transform: uppercase;
+
+}
+
+.dashboard-event-status.pendiente {
+
+    color: var(--dashboard-warning);
+
+}
+
+.dashboard-event-status.completo {
+
+    color: var(--dashboard-success);
+
+}
+
+.dashboard-event-chevron {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 20px;
+
+    color: var(--dashboard-muted);
+
+}
+
+.dashboard-event-chevron svg {
+
+    display: block;
+
+    width: 16px;
+    height: 16px;
+
+}
+
+
+/* ========================================
+   OCUPACIÓN DE EVENTOS
+======================================== */
+
+.dashboard-occupancy {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-top: 4px;
+
+}
+
+.dashboard-occupancy-labels {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 4px 8px;
+
+    font-size: 11px;
+
+}
+
+.dashboard-occupancy-count {
+
+    color: var(--dashboard-text);
+
+    font-weight: bold;
+
+}
+
+.dashboard-occupancy-available {
+
+    color: var(--dashboard-muted);
+
+}
+
+.dashboard-occupancy-bar {
+
+    width: 100%;
+    height: 6px;
+
+    background-color: #454545;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.dashboard-occupancy-fill {
+
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+
+    background-color: var(--brand-card-accent);
+
+    border-radius: inherit;
+
+    transition: width 0.2s ease;
+
+}
+
+.dashboard-occupancy-fill.completo {
+
+    background-color: var(--dashboard-success);
+
+}
+
+
+/* ========================================
+   BOTÓN COMPARTIR POR WHATSAPP
+======================================== */
+
+.dashboard-share-button {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    gap: 5px;
+
+    width: 60px;
+    min-width: 60px;
+
+    height: 60px;
+    min-height: 60px;
+
+    flex-shrink: 0;
+
+    padding: 4px;
+
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1.2;
+    text-align: center;
+
+    cursor: pointer;
+
+    /*
+       Mantiene el botón por encima de la
+       superficie del enlace de la tarjeta.
+    */
+
+    position: relative;
+    z-index: 2;
+
+}
+
+
+.dashboard-share-button svg {
+
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+}
+
+
+.dashboard-share-button span {
+
+    white-space: nowrap;
+
+}
+
+
+.dashboard-share-button:hover:not(:disabled) {
+
+    filter: brightness(1.08);
+
+}
+
+
+.dashboard-share-button:active:not(:disabled) {
+
+    filter: brightness(0.95);
+
+}
+
+
+.dashboard-share-button:focus-visible {
+
+    outline: 2px solid var(--brand-card-accent);
+
+    outline-offset: 3px;
+
+}
+
+/* ========================================
+   PRÓXIMOS EVENTOS
+======================================== */
+
+.dashboard-upcoming-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 12px;
+
+    background-color: var(--dashboard-item-surface);
+    color: inherit;
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: 12px;
+
+    text-decoration: none;
+
+}
+
+.dashboard-upcoming-item:hover {
+
+    border-color: var(--brand-card-accent);
+
+}
+
+
+/* ========================================
+   RECUADRO DE FECHA
+======================================== */
+
+.dashboard-event-date {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3px;
+
+    width: 48px;
+    min-height: 64px;
+
+    flex-shrink: 0;
+
+    padding: 8px 4px;
+
+    background-color: #353535;
+
+    border-radius: 9px;
+
+}
+
+.dashboard-event-day {
+
+    color: var(--brand-card-accent);
+
+    font-size: 25px;
+    font-weight: 800;
+
+    line-height: 1;
+
+}
+
+.dashboard-event-month {
+
+    color: var(--dashboard-muted);
+
+    font-size: 10px;
+    font-weight: bold;
+
+    line-height: 1.2;
+    text-transform: uppercase;
+
+}
+
+
+/* ========================================
+   INFORMACIÓN DEL PRÓXIMO EVENTO
+======================================== */
+
+.dashboard-upcoming-info {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 6px;
+
+}
+
+.dashboard-event-type {
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--brand-card-accent);
+
+    font-size: 10px;
+    font-weight: bold;
+
+    line-height: 1.4;
+    letter-spacing: 0.4px;
+
+    text-transform: uppercase;
+
+}
+
+.dashboard-event-type svg {
+
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+}
+
+.dashboard-event-detail {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 6px;
+
+    color: var(--dashboard-muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-event-detail svg {
+
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+    margin-top: 1px;
+
+}
+
+.dashboard-event-detail span {
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-event-enrolled {
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--dashboard-success);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+}
+
+.dashboard-event-enrolled svg {
+
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ========================================
+   ERRORES DE CARGA
+======================================== */
+
+.dashboard-events-error {
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    background-color: #2C1A1A;
+
+    border: 1px solid #713535;
+    border-radius: 12px;
+
+}
+
+.dashboard-events-error p {
+
+    color: var(--dashboard-error);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dashboard-retry-button {
+
+    min-height: 44px;
+
+    padding: 10px 16px;
+
+    background-color: transparent;
+    color: var(--dashboard-text);
+
+    border: 1px solid #777777;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+.dashboard-retry-button:hover {
+
+    background-color: #3A2525;
+
+}
+
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+.dashboard-container a:focus-visible,
+.dashboard-container button:focus-visible {
+
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+
+}
+
+.dashboard-management-link:focus-visible {
+
+    outline: none;
+
+}
+
+.dashboard-management-link:focus-visible::after {
+
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+
+}
+
+.dashboard-container button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+.dashboard-sr-only {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+
+/* ========================================
+   MÓVILES ESTRECHOS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .dashboard-container {
+
+        padding: 12px 8px 20px;
+
+    }
+
+    .dashboard-panel {
+
+        padding: 12px;
+
+    }
+
+    .dashboard-panel-title {
+
+        font-size: 12px;
+
+    }
+
+    .dashboard-ranking-content {
+
+        gap: 12px;
+
+    }
+
+    .dashboard-ranking-icon {
+
+        width: 52px;
+        height: 52px;
+
+    }
+
+    .dashboard-ranking-icon svg {
+
+        width: 32px;
+        height: 32px;
+
+    }
+
+    .dashboard-ranking-value {
+
+        font-size: 19px;
+
+    }
+
+    .dashboard-action-item {
+
+        flex-wrap: wrap;
+
+    }
+
+    .dashboard-action-info {
+
+        flex-basis: 100%;
+
+    }
+
+    .dashboard-action-buttons {
+
+        width: 100%;
+
+    }
+
+    .dashboard-management-item {
+
+        gap: 8px;
+
+        padding: 10px;
+
+    }
+
+    .dashboard-share-button {
+
+        width: 54px;
+        min-width: 54px;
+
+        height: 54px;
+        min-height: 54px;
+
+        font-size: 11px;
+
+    }
+
+    .dashboard-share-button svg {
+
+        width: 22px;
+        height: 22px;
+
+    }
+
+    .dashboard-upcoming-item {
+
+        gap: 8px;
+
+        padding: 10px;
+
+    }
+
+    .dashboard-event-date {
+
+        width: 42px;
+
+    }
+
+}
+
+
+/* ========================================
+   TABLETS Y ESCRITORIO
+======================================== */
+
+@media (min-width: 768px) {
+
+    .dashboard-container {
+
+        padding: 28px 32px 40px;
+
+    }
+
+    .dashboard-content {
+
+        gap: 20px;
+
+    }
+
+    .dashboard-panel {
+
+        padding: 24px;
+
+        border-radius: 16px;
+
+    }
+
+    .dashboard-panel-header {
+
+        margin-bottom: 20px;
+
+    }
+
+    .dashboard-panel-title {
+
+        font-size: 15px;
+
+    }
+
+    .dashboard-panel-link {
+
+        font-size: 13px;
+
+    }
+
+    .dashboard-ranking-icon {
+
+        width: 76px;
+        height: 76px;
+
+    }
+
+    .dashboard-ranking-icon svg {
+
+        width: 44px;
+        height: 44px;
+
+    }
+
+    .dashboard-ranking-value {
+
+        font-size: 28px;
+
+    }
+
+    .dashboard-ranking-description {
+
+        font-size: 14px;
+
+    }
+
+    .dashboard-team-name {
+
+        font-size: 15px;
+
+    }
+
+    .dashboard-team-role {
+
+        font-size: 13px;
+
+    }
+
+    .dashboard-event-title {
+
+        font-size: 16px;
+
+    }
+
+    .dashboard-event-meta,
+    .dashboard-event-detail {
+
+        font-size: 13px;
+
+    }
+
+    .dashboard-action-item {
+
+        gap: 20px;
+
+        padding: 16px 0;
+
+    }
+
+    .dashboard-action-buttons {
+
+        gap: 10px;
+
+    }
+
+    .dashboard-button {
+
+        padding: 10px 16px;
+
+        font-size: 13px;
+
+    }
+
+    .dashboard-management-item,
+    .dashboard-upcoming-item {
+
+        gap: 18px;
+
+        padding: 16px;
+
+    }
+
+    .dashboard-share-button {
+
+        width: 84px;
+        height: 84px;
+
+        font-size: 12px;
+
+    }
+
+    .dashboard-share-button svg {
+
+        width: 30px;
+        height: 30px;
+
+    }
+
+    .dashboard-event-date {
+
+        width: 58px;
+        min-height: 76px;
+
+    }
+
+    .dashboard-event-day {
+
+        font-size: 30px;
+
+    }
+
+    .dashboard-event-month {
+
+        font-size: 11px;
+
+    }
+
+    .dashboard-event-status,
+    .dashboard-event-type {
+
+        font-size: 11px;
+
+    }
+
+    .dashboard-occupancy-labels {
+
+        font-size: 12px;
+
+    }
+
+    .dashboard-occupancy-bar {
+
+        height: 8px;
+
+    }
+
+}
+
+
+/* ========================================
+   REDUCCIÓN DE MOVIMIENTO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-occupancy-fill {
+
+        transition: none;
+
+    }
+
+}
+
+/* =========================================
+   ICONO DEL PRÓXIMO EVENTO
+   ========================================= */
+
+.dashboard-upcoming-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 44px;
+
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #383838;
+
+    background: color-mix(
+        in srgb,
+        var(--brand-card-accent, #FFD600) 12%,
+        #292929
+    );
+
+    color: var(--brand-card-accent, #FFD600);
+
+}
+
+
+.dashboard-upcoming-icon svg {
+
+    display: block;
+
+    width: 23px;
+
+    height: 23px;
+
+}
+
+/* =========================================
+   ICONO DEL PRÓXIMO EVENTO
+   ========================================= */
+
+.dashboard-upcoming-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 44px;
+
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #383838;
+
+    background: color-mix(
+        in srgb,
+        var(--brand-card-accent, #FFD600) 12%,
+        #292929
+    );
+
+    color: var(--brand-card-accent, #FFD600);
+
+}
+
+
+.dashboard-upcoming-icon svg {
+
+    display: block;
+
+    width: 23px;
+
+    height: 23px;
+
+}
+
+/* =========================================
+   INFORMACIÓN DEL PRÓXIMO EVENTO
+   ========================================= */
+
+.dashboard-upcoming-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 5px;
+
+    min-width: 0;
+
+}
+
+
+.dashboard-upcoming-item .dashboard-event-title {
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.dashboard-upcoming-item .dashboard-event-meta {
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* =========================================
+   FLECHA DE NAVEGACIÓN
+   ========================================= */
+
+.dashboard-upcoming-arrow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 20px;
+
+    height: 24px;
+
+    color: #B5B5B5;
+
+}
+
+
+.dashboard-upcoming-arrow svg {
+
+    display: block;
+
+    width: 20px;
+
+    height: 20px;
+
+}
+
+/* =========================================
+   INTERACCIÓN Y ACCESIBILIDAD
+   ========================================= */
+
+@media (hover: hover) {
+
+    .dashboard-upcoming-item:hover {
+
+        background: #303030;
+
+        border-color:
+            var(--brand-card-accent, #FFD600);
+
+    }
+
+}
+
+
+.dashboard-upcoming-item:active {
+
+    background: #343434;
+
+}
+
+
+.dashboard-upcoming-item:focus-visible {
+
+    outline: 2px solid
+        var(--brand-card-accent, #FFD600);
+
+    outline-offset: 2px;
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-upcoming-item {
+
+        transition: none;
+
+    }
+
+}
+
+/* =========================================
+   PRÓXIMOS EVENTOS - PANTALLAS PEQUEÑAS
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    .dashboard-upcoming-item {
+
+        gap: 8px;
+
+        padding: 10px;
+
+    }
+
+
+    .dashboard-upcoming-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+
+    .dashboard-upcoming-icon svg {
+
+        width: 20px;
+
+        height: 20px;
+
+    }
+
+
+    .dashboard-upcoming-arrow {
+
+        width: 16px;
+
+    }
+
+
+    .dashboard-upcoming-arrow svg {
+
+        width: 16px;
+
+        height: 16px;
+
+    }
+
+}
+
+
+/* =========================================
+   PRÓXIMOS EVENTOS - ESCRITORIO
+   ========================================= */
+
+@media (min-width: 768px) {
+
+    .dashboard-upcoming-list {
+
+        gap: 12px;
+
+    }
+
+
+    .dashboard-upcoming-item {
+
+        gap: 16px;
+
+        padding: 16px;
+
+    }
+
+
+    .dashboard-upcoming-icon {
+
+        width: 50px;
+
+        height: 50px;
+
+    }
+
+
+    .dashboard-upcoming-icon svg {
+
+        width: 26px;
+
+        height: 26px;
+
+    }
+
+
+    .dashboard-upcoming-info {
+
+        gap: 6px;
+
+    }
+
+}

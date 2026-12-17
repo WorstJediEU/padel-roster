@@ -1,0 +1,766 @@
+/* =========================
+   VARIABLES DE REGISTRO
+   ========================= */
+
+:root {
+
+    --registration-primary: var(--color-primary, #FFD600);
+
+    --registration-secondary: var(--color-black, #101010);
+
+}
+
+
+/* =========================
+   CONTENEDOR PRINCIPAL
+   ========================= */
+
+.registration-container {
+
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    width: 100%;
+
+    padding: 32px 24px;
+
+}
+
+
+/* =========================
+   TARJETA DE REGISTRO
+   ========================= */
+
+.registration-card {
+
+    width: 100%;
+
+    max-width: 460px;
+
+}
+
+
+/* =========================
+   IDENTIDAD DEL CLUB
+   ========================= */
+
+.registration-club {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    margin-bottom: 32px;
+
+}
+
+
+.registration-logo {
+
+    width: 76px;
+
+    height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background-color: var(--registration-primary);
+
+    color: var(--registration-secondary);
+
+    border-radius: 50%;
+
+    font-size: 26px;
+
+    font-weight: 900;
+
+    margin-bottom: 20px;
+
+    overflow: hidden;
+
+}
+
+
+.registration-logo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+
+.registration-club h1 {
+
+    font-size: 32px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.registration-club h2 {
+
+    font-size: 20px;
+
+    color: var(--registration-primary);
+
+    margin-bottom: 12px;
+
+}
+
+
+.registration-club p {
+
+    font-size: 15px;
+
+    color: var(--color-gray);
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================
+   FORMULARIO
+   ========================= */
+
+.registration-form {
+
+    width: 100%;
+
+    gap: 22px;
+
+}
+
+
+.registration-form label,
+
+.registration-fieldset legend {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================
+   GRUPOS DE OPCIONES
+   ========================= */
+
+.registration-fieldset {
+
+    min-width: 0;
+
+    padding: 0;
+
+    margin: 0;
+
+    border: none;
+
+}
+
+
+.registration-fieldset legend {
+
+    margin-bottom: 10px;
+
+}
+
+
+.registration-options {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+}
+
+
+.registration-option {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    min-height: 52px;
+
+    padding: 12px;
+
+    background-color: #1C1C1C;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+
+        border-color 0.2s,
+
+        background-color 0.2s;
+
+}
+
+
+.registration-option input[type="radio"] {
+
+    appearance: auto;
+
+    flex-shrink: 0;
+
+    width: 18px;
+
+    height: 18px;
+
+    margin: 0;
+
+    padding: 0;
+
+    accent-color: var(--registration-primary);
+
+    cursor: pointer;
+
+}
+
+
+.registration-option span {
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.registration-option:has(input:checked) {
+
+    border-color: var(--registration-primary);
+
+    background-color: rgba(255, 214, 0, 0.08);
+
+}
+
+
+.registration-option:focus-within {
+
+    outline: 2px solid var(--registration-primary);
+
+    outline-offset: 2px;
+
+}
+
+
+/* =========================
+   CAMPOS OBLIGATORIOS
+   ========================= */
+
+.required-fields {
+
+    font-size: 12px;
+
+    color: var(--color-gray);
+
+}
+
+
+/* =========================
+   INFORMACIÓN DE REGISTRO
+   ========================= */
+
+.registration-info {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    background-color: #1C1C1C;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 10px;
+
+}
+
+
+.registration-info-icon {
+
+    flex-shrink: 0;
+
+    width: 20px;
+
+    height: 20px;
+
+    color: var(--registration-primary);
+
+}
+
+
+.registration-info p {
+
+    font-size: 13px;
+
+    color: var(--color-gray);
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================
+   BOTÓN DE REGISTRO
+   ========================= */
+
+.registration-form .btn-primary {
+
+    width: 100%;
+
+    max-width: none;
+
+    background-color: var(--registration-primary);
+
+    color: var(--registration-secondary);
+
+}
+
+
+/* =========================
+   ENLACE AL LOGIN
+   ========================= */
+
+.registration-login {
+
+    margin-top: 24px;
+
+    font-size: 14px;
+
+    color: var(--color-gray);
+
+    text-align: center;
+
+    line-height: 1.8;
+
+}
+
+
+.registration-login a {
+
+    color: var(--registration-primary);
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+
+.registration-login a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =========================
+   PANTALLAS MUY PEQUEÑAS
+   ========================= */
+
+@media (max-width: 360px) {
+
+    .registration-container {
+
+        padding: 24px 16px;
+
+    }
+
+    .registration-option {
+
+        padding: 10px;
+
+        gap: 6px;
+
+    }
+
+    .registration-option span {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* =========================
+   VERSIÓN ESCRITORIO
+   ========================= */
+
+@media (min-width: 768px) {
+
+    .registration-container {
+
+        padding: 48px 24px;
+
+    }
+
+    .registration-card {
+
+        max-width: 520px;
+
+        padding: 40px;
+
+        background-color: #151515;
+
+        border: 1px solid var(--color-border);
+
+        border-radius: 16px;
+
+    }
+
+    .registration-club h1 {
+
+        font-size: 36px;
+
+    }
+
+    .registration-club h2 {
+
+        font-size: 22px;
+
+    }
+
+    .registration-logo {
+
+        width: 90px;
+
+        height: 90px;
+
+        font-size: 30px;
+
+    }
+
+}
+
+/* =========================
+   ELEMENTOS OCULTOS
+   ========================= */
+
+.registration-card [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =========================
+   MENSAJE DE DISPONIBILIDAD
+   ========================= */
+
+#clubMessage {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+
+    line-height: 1.6;
+
+}
+
+#clubMessage:empty {
+
+    display: none;
+
+}
+
+
+/* =========================
+   REGISTRO COMPLETADO
+   ========================= */
+
+.registration-success {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    gap: 24px;
+
+    padding: 12px 0;
+
+}
+
+
+.registration-success-icon {
+
+    width: 76px;
+
+    height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: #163A24;
+
+    color: #70D98B;
+
+}
+
+
+.registration-success-icon svg {
+
+    width: 42px;
+
+    height: 42px;
+
+}
+
+
+.registration-success h2 {
+
+    font-size: 26px;
+
+    color: var(--color-white);
+
+}
+
+
+.registration-success > p {
+
+    font-size: 15px;
+
+    color: var(--color-gray);
+
+    line-height: 1.6;
+
+}
+
+
+.registration-success .registration-info {
+
+    width: 100%;
+
+    text-align: left;
+
+}
+
+
+.registration-success .btn-primary {
+
+    width: 100%;
+
+    max-width: none;
+
+    background-color: var(--registration-primary);
+
+    color: var(--registration-secondary);
+
+}
+
+
+/* =========================
+   CAMPOS DESHABILITADOS
+   ========================= */
+
+.registration-form input:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+.registration-form button:disabled {
+
+    cursor: not-allowed;
+
+}
+
+/* ========================================
+   IDENTIDAD CORPORATIVA - REGISTRO
+   ======================================== */
+
+.registration-page {
+
+    --registration-primary:
+        var(--brand-primary, #FFD600);
+
+    --registration-secondary:
+        var(--brand-secondary, #101010);
+
+}
+
+
+/* Cabecera y pie de página */
+
+.club-branded .registration-page header,
+.club-branded .registration-page footer {
+
+    background-color: var(--brand-secondary);
+
+    color: var(--brand-on-secondary);
+
+}
+
+.club-branded .registration-page header .brand,
+.club-branded .registration-page header .brand span {
+
+    color: var(--brand-on-secondary);
+
+}
+
+/* Logo del club */
+
+.club-branded #clubLogo {
+
+    background-color: var(--brand-primary);
+
+    color: var(--brand-on-primary);
+
+    overflow: hidden;
+
+}
+
+/* Contenedor cuando existe un logo válido */
+
+.registration-logo.club-logo-loaded {
+
+    background-color: transparent;
+
+    border-radius: 0;
+
+    overflow: visible;
+
+}
+
+/* Eliminar el fondo corporativo cuando existe un logo */
+
+.club-branded #clubLogo.club-logo-loaded {
+
+    background-color: transparent;
+
+    overflow: visible;
+
+}
+
+/* Imagen del club */
+
+.registration-logo .club-brand-image {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 0;
+
+}
+
+/* Nombre del club */
+
+.club-branded #clubName {
+
+    color: var(--brand-card-accent);
+
+}
+
+
+/* Botones principales */
+
+.club-branded .registration-page .btn-primary {
+
+    background-color: var(--brand-primary);
+
+    color: var(--brand-on-primary);
+
+}
+
+.club-branded .registration-page .btn-primary:hover {
+
+    background-color: var(--brand-primary);
+
+    filter: brightness(1.08);
+
+}
+
+.club-branded .registration-page .btn-primary:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+/* Campos del formulario */
+
+.club-branded .registration-page input:focus,
+.club-branded .registration-page select:focus {
+
+    border-color: var(--brand-card-accent);
+
+    outline-color: var(--brand-card-accent);
+
+}
+
+.club-branded .registration-page input[type="radio"] {
+
+    accent-color: var(--brand-primary);
+
+}
+
+.club-branded .registration-page label:has(
+    input[type="radio"]:checked
+) {
+
+    border-color: var(--brand-card-accent);
+
+}
+
+
+/* Enlaces */
+
+.club-branded .registration-page .back-link,
+.club-branded .registration-page #registrationLogin a {
+
+    color: var(--brand-card-accent);
+
+}

@@ -1,0 +1,674 @@
+/* =========================
+   VARIABLES GENERALES
+========================= */
+
+:root {
+    --color-primary: #FFD600;
+    --color-black: #101010;
+    --color-white: #FFFFFF;
+    --color-gray: #B5B5B5;
+    --color-border: #303030;
+}
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-black);
+    color: var(--color-white);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================
+   CABECERA
+========================= */
+
+.header {
+    background-color: #080808;
+    padding: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+    color: var(--color-white);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: var(--color-primary);
+}
+
+/* =========================
+   LANDING PAGE
+========================= */
+
+.landing {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 24px;
+}
+
+.hero {
+    width: 100%;
+    max-width: 600px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+/* =========================
+   LOGOTIPO PROVISIONAL
+========================= */
+
+.logo-text {
+    font-size: clamp(42px, 12vw, 85px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--color-white);
+    margin-bottom: 35px;
+    padding: 0 8px;
+}
+
+.logo-text span {
+    display: block;
+    color: var(--color-primary);
+}
+
+/* =========================
+   TEXTOS PRINCIPALES
+========================= */
+
+.hero h1 {
+    font-size: 28px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-gray);
+    margin-bottom: 32px;
+}
+
+/* =========================
+   BOTÓN PRINCIPAL
+========================= */
+
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 340px;
+    min-height: 54px;
+
+    padding: 16px 24px;
+
+    background-color: var(--color-primary);
+    color: var(--color-black);
+
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #E5C100;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--color-white);
+    outline-offset: 4px;
+}
+
+/* =========================
+   INFORMACIÓN DE REGISTRO
+========================= */
+
+.register-info {
+    color: var(--color-gray);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 20px;
+}
+
+/* =========================
+   PIE DE PÁGINA
+========================= */
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+
+    color: var(--color-gray);
+    font-size: 12px;
+}
+
+/* =========================
+   TABLETS Y ORDENADORES
+========================= */
+
+@media (min-width: 768px) {
+
+    .header {
+        padding: 24px 48px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .landing {
+        padding: 60px 40px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 18px;
+    }
+
+    .btn-primary {
+        max-width: 280px;
+    }
+
+    .register-info {
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   PANTALLAS DE AUTENTICACIÓN
+========================= */
+
+.auth-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-logo {
+    font-size: clamp(36px, 10vw, 55px);
+    margin-bottom: 24px;
+}
+
+.auth-card h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.auth-description {
+    color: var(--color-gray);
+    font-size: 15px;
+    margin-bottom: 32px;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px;
+
+    background-color: #1C1C1C;
+    color: var(--color-white);
+
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.form-group input::placeholder {
+    color: #999999;
+}
+
+.form-group input:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+/* =========================
+   CAMPO DE CONTRASEÑA
+========================= */
+
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 90px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    height: 100%;
+
+    padding: 0 12px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--color-primary);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* =========================
+   BOTONES DEL FORMULARIO
+========================= */
+
+.auth-form .btn-primary {
+    max-width: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+/* =========================
+   MENSAJES DEL FORMULARIO
+========================= */
+
+.form-message {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--color-gray);
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.error {
+    color: #FF7070;
+}
+
+.form-message.success {
+    color: #70D98B;
+}
+
+/* =========================
+   VOLVER AL INICIO
+========================= */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 20px;
+    color: var(--color-gray);
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: var(--color-primary);
+}
+
+/* =========================
+   AUTENTICACIÓN EN ESCRITORIO
+========================= */
+
+@media (min-width: 768px) {
+
+    .auth-card {
+        max-width: 460px;
+        padding: 40px;
+        background-color: #151515;
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+    }
+
+    .auth-card h1 {
+        font-size: 32px;
+    }
+}
+
+/* =========================
+   BOTONES DESACTIVADOS
+========================= */
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary:disabled:hover {
+    background-color: var(--color-primary);
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.dashboard-welcome {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.dashboard-welcome > p:last-child {
+    color: var(--color-gray);
+    font-size: 15px;
+}
+
+/* =========================
+   TARJETAS DEL DASHBOARD
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card {
+    background-color: #1C1C1C;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card-label {
+    color: var(--color-gray);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.dashboard-grid h2 {
+    font-size: 28px;
+}
+
+/* =========================
+   ESTADO DEL JUGADOR
+========================= */
+
+.status-card {
+    margin-bottom: 28px;
+}
+
+.status-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.status-header h2 {
+    font-size: 17px;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-badge.pendiente {
+    background-color: #3D3400;
+    color: var(--color-primary);
+}
+
+.status-badge.activo {
+    background-color: #163A24;
+    color: #70D98B;
+}
+
+#statusDescription {
+    color: var(--color-gray);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================
+   EQUIPOS
+========================= */
+
+.dashboard-teams > h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--color-gray);
+}
+
+/* =========================
+   DASHBOARD EN ESCRITORIO
+========================= */
+
+@media (min-width: 768px) {
+
+    .dashboard-container {
+        padding: 40px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 40px;
+    }
+
+    .dashboard-card {
+        padding: 28px;
+    }
+
+}
+
+/* =========================
+   SECCIONES PRÓXIMAMENTE
+========================= */
+
+.coming-soon {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.coming-soon h2 {
+    color: var(--brand-primary, #FFD600);
+    font-size: 24px;
+}
+
+.coming-soon p {
+    color: var(--color-gray);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 400px;
+}
+
+/* ========================================
+   IDENTIDAD CORPORATIVA - ÁREA PRIVADA
+   ======================================== */
+
+.club-branded .private-layout .section-label {
+
+    color: var(--brand-content);
+
+}
+
+.club-branded .private-layout .coming-soon h2 {
+
+    color: var(--brand-card-accent);
+
+}
+
+/* ========================================
+   LOGOTIPO PÚBLICO DE PADEL ROSTER
+======================================== */
+
+.public-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+.public-logo-image {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+}
+
+
+/* LOGOTIPO DE INDEX */
+
+.public-logo-landing .public-logo-image {
+
+    max-width: 240px;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* LOGOTIPO DE LOGIN */
+
+.public-logo-login .public-logo-image {
+
+    max-width: 200px;
+
+    margin-bottom: 24px;
+
+}
+
+
+/* TABLETS Y ORDENADORES */
+
+@media (min-width: 768px) {
+
+    .public-logo-landing .public-logo-image {
+
+        max-width: 360px;
+
+    }
+
+
+    .public-logo-login .public-logo-image {
+
+        max-width: 260px;
+
+    }
+
+}

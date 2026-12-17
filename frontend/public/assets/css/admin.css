@@ -1,0 +1,2356 @@
+/* =========================
+   CONTENEDOR ADMIN
+========================= */
+
+.admin-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+
+/* =========================
+   LISTADO DE APARTADOS
+========================= */
+
+#adminContent {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* =========================
+   TARJETAS DE ADMIN
+========================= */
+
+.admin-section {
+    background-color: #1C1C1C;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.admin-section.is-open {
+    border-color: var(--brand-card-accent);
+}
+
+.admin-section-heading {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================
+   BOTÓN DESPLEGABLE
+========================= */
+
+.admin-section-toggle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    min-height: 76px;
+    padding: 18px 20px;
+
+    background-color: transparent;
+    color: var(--color-white);
+
+    border: none;
+
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.admin-section-toggle:hover {
+    background-color: rgba(128, 128, 128, 0.08);
+}
+
+.admin-section-toggle:focus-visible {
+    outline: 2px solid var(--brand-card-accent);
+    outline-offset: -4px;
+    border-radius: 12px;
+}
+
+
+/* =========================
+   ICONOS
+========================= */
+
+.admin-section-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--brand-card-accent);
+}
+
+.admin-section-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================
+   TÍTULOS
+========================= */
+
+.admin-section-title {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   FLECHA DESPLEGABLE
+========================= */
+
+.admin-chevron {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+
+    margin-right: 4px;
+
+    border-right: 2px solid var(--color-gray);
+    border-bottom: 2px solid var(--color-gray);
+
+    transform: rotate(45deg);
+
+    transition: transform 0.2s ease;
+}
+
+.admin-section-toggle[aria-expanded="true"]
+.admin-chevron {
+    transform: rotate(225deg);
+    border-color: var(--brand-card-accent);
+}
+
+
+/* =========================
+   CONTENIDO DESPLEGABLE
+========================= */
+
+.admin-section-content {
+    padding: 20px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* =========================
+   CONTENIDO PROVISIONAL
+========================= */
+
+.admin-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-placeholder h3 {
+    color: var(--brand-card-accent);
+    font-size: 16px;
+}
+
+.admin-placeholder p {
+    color: var(--color-gray);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   MENSAJES
+========================= */
+
+#adminMessage {
+    padding: 20px 0;
+    text-align: center;
+}
+
+#adminMessage:empty {
+    display: none;
+}
+
+
+/* =========================
+   MÓVILES PEQUEÑOS
+========================= */
+
+@media (max-width: 360px) {
+
+    .admin-container {
+        padding: 20px 12px;
+    }
+
+    .admin-section-toggle {
+        gap: 10px;
+        padding: 16px;
+    }
+
+    .admin-section-title {
+        font-size: 13px;
+    }
+
+    .admin-section-icon {
+        width: 23px;
+        height: 23px;
+    }
+
+    .admin-section-content {
+        padding: 16px;
+    }
+
+}
+
+
+/* =========================
+   ESCRITORIO
+========================= */
+
+@media (min-width: 768px) {
+
+    .admin-container {
+        padding: 40px;
+    }
+
+    #adminContent {
+        gap: 20px;
+    }
+
+    .admin-section-toggle {
+        min-height: 88px;
+        padding: 24px 28px;
+        gap: 18px;
+    }
+
+    .admin-section-title {
+        font-size: 17px;
+    }
+
+    .admin-section-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .admin-section-content {
+        padding: 28px;
+    }
+
+    .admin-placeholder h3 {
+        font-size: 18px;
+    }
+
+    .admin-placeholder p {
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================
+   ACCESIBILIDAD
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-chevron {
+        transition: none;
+    }
+
+}
+
+/* =========================
+   TARJETA DE INVITACIÓN
+========================= */
+
+.invitation-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 18px;
+
+    background-color: #151515;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    min-width: 0;
+}
+
+
+/* =========================
+   CABECERA DE INVITACIÓN
+========================= */
+
+.invitation-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.invitation-heading-icon {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+
+    color: var(--brand-card-accent);
+}
+
+.invitation-heading-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.invitation-heading h3 {
+    color: var(--color-white);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.invitation-description {
+    color: var(--color-gray);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   BOTONES DE INVITACIÓN
+========================= */
+
+.invitation-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.invitation-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 76px;
+    min-width: 0;
+
+    padding: 12px 8px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.invitation-button svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.invitation-button-primary {
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+}
+
+.invitation-button-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.invitation-button-secondary {
+    background-color: transparent;
+
+    color: var(--brand-card-accent);
+
+    border-color: var(--brand-card-accent);
+}
+
+.invitation-button-secondary:hover:not(:disabled) {
+    background-color: rgba(128, 128, 128, 0.1);
+}
+
+.invitation-button:disabled {
+    background-color: transparent;
+    color: #777777;
+    border-color: #404040;
+
+    cursor: not-allowed;
+}
+
+.invitation-button:focus-visible {
+    outline: 2px solid var(--brand-card-accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   MENSAJES DE INVITACIÓN
+========================= */
+
+.invitation-message {
+    color: var(--color-gray);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.invitation-message:empty {
+    display: none;
+}
+
+.invitation-message.success {
+    color: #70D98B;
+}
+
+.invitation-message.error {
+    color: #FF7070;
+}
+
+
+/* =========================
+   REGISTRO CERRADO
+========================= */
+
+.invitation-closed-message {
+    padding: 12px;
+
+    background-color: #351D1D;
+    color: #FF7070;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   COPIA MANUAL DE EMERGENCIA
+========================= */
+
+.invitation-fallback {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 12px;
+
+    background-color: #101010;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.invitation-fallback label {
+    color: var(--color-gray);
+    font-size: 12px;
+}
+
+.invitation-link {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 0;
+
+    background-color: transparent;
+
+    color: var(--brand-content);
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    cursor: text;
+}
+
+.invitation-link:focus-visible {
+    outline: 1px solid var(--brand-content);
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   MÓVILES PEQUEÑOS
+========================= */
+
+@media (max-width: 360px) {
+
+    .invitation-card {
+        padding: 12px;
+    }
+
+    .invitation-actions {
+        gap: 8px;
+    }
+
+    .invitation-button {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+
+    .invitation-button svg {
+        width: 22px;
+        height: 22px;
+    }
+
+}
+
+
+/* =========================
+   ESCRITORIO
+========================= */
+
+@media (min-width: 768px) {
+
+    .invitation-card {
+        padding: 24px;
+    }
+
+    .invitation-heading h3 {
+        font-size: 18px;
+    }
+
+    .invitation-actions {
+        gap: 14px;
+    }
+
+    .invitation-button {
+        flex-direction: row;
+
+        min-height: 56px;
+
+        font-size: 14px;
+    }
+
+}
+
+/* =========================
+   SECCIÓN DE JUGADORES
+========================= */
+
+.players-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    margin-top: 24px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--color-border);
+
+    min-width: 0;
+}
+
+.players-title {
+    color: var(--color-white);
+
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    text-transform: uppercase;
+}
+
+.players-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    min-width: 0;
+}
+
+
+/* =========================
+   CONTADORES
+========================= */
+
+.players-counters {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.player-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 0;
+    min-height: 84px;
+
+    padding: 12px 4px;
+
+    background-color: #151515;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.player-counter:hover {
+    background-color: #252525;
+}
+
+.player-counter.is-selected {
+    background-color: #292929;
+
+    border-color: var(--brand-card-accent);
+}
+
+.player-counter-value {
+    color: var(--color-white);
+
+    font-size: 26px;
+    font-weight: bold;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.player-counter.is-selected
+.player-counter-value {
+    color: var(--brand-card-accent);
+}
+
+.player-counter-label {
+    color: var(--color-gray);
+
+    font-size: 11px;
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   BUSCADOR Y FILTROS
+========================= */
+
+.players-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.players-search-container {
+    position: relative;
+
+    min-width: 0;
+}
+
+.players-search-container svg {
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    width: 20px;
+    height: 20px;
+
+    transform: translateY(-50%);
+
+    color: var(--color-gray);
+
+    pointer-events: none;
+}
+
+.players-search,
+.players-team-filter {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    background-color: #151515;
+
+    color: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    color-scheme: dark;
+}
+
+.players-search {
+    padding: 12px 14px 12px 44px;
+}
+
+.players-search::placeholder {
+    color: var(--color-gray);
+}
+
+.players-team-filter {
+    padding: 12px;
+    cursor: pointer;
+}
+
+.players-search:focus-visible,
+.players-team-filter:focus-visible {
+    border-color: var(--brand-card-accent);
+
+    outline: 2px solid var(--brand-card-accent);
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   BARRA DE RESULTADOS
+========================= */
+
+.players-results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.players-results-count {
+    color: var(--color-gray);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.players-clear-filters {
+    min-height: 44px;
+
+    padding: 6px 0;
+
+    background-color: transparent;
+
+    color: var(--brand-card-accent);
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+.players-clear-filters:hover {
+    text-decoration: none;
+}
+
+
+/* =========================
+   LISTADO DE JUGADORES
+========================= */
+
+.players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.player-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 14px;
+
+    background-color: #151515;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    min-width: 0;
+}
+
+
+/* =========================
+   CABECERA DEL JUGADOR
+========================= */
+
+.player-row-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.player-name {
+    flex: 1;
+    min-width: 0;
+
+    color: var(--color-white);
+
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* =========================
+   ESTADO DEL JUGADOR
+========================= */
+
+.player-status {
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.player-status.activo {
+    background-color: #163A24;
+    color: #70D98B;
+}
+
+.player-status.pendiente {
+    background-color: #3D3400;
+    color: #FFD600;
+}
+
+
+/* =========================
+   DATOS DEL JUGADOR
+========================= */
+
+.player-gender {
+    color: var(--color-gray);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.player-teams {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+
+    color: var(--color-gray);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    min-width: 0;
+}
+
+.player-teams svg {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    margin-top: 2px;
+}
+
+.player-teams-text {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   MENSAJES
+========================= */
+
+.players-message {
+    color: var(--color-gray);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.players-message:empty {
+    display: none;
+}
+
+.players-message.error {
+    color: #FF7070;
+}
+
+.players-retry-button {
+    align-self: flex-start;
+
+    min-height: 44px;
+
+    padding: 10px 16px;
+
+    background-color: transparent;
+
+    color: var(--brand-card-accent);
+
+    border: 1px solid var(--brand-card-accent);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.players-retry-button:hover {
+    background-color: rgba(128, 128, 128, 0.1);
+}
+
+
+/* =========================
+   SIN RESULTADOS
+========================= */
+
+.players-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 120px;
+
+    padding: 20px;
+
+    background-color: #151515;
+
+    color: var(--color-gray);
+
+    border: 1px dashed var(--color-border);
+    border-radius: 10px;
+
+    text-align: center;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.players-empty svg {
+    width: 28px;
+    height: 28px;
+}
+
+
+/* =========================
+   ACCESIBILIDAD
+========================= */
+
+.player-counter:focus-visible,
+.players-clear-filters:focus-visible,
+.players-retry-button:focus-visible {
+    outline: 2px solid var(--brand-card-accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   MÓVILES PEQUEÑOS
+========================= */
+
+@media (max-width: 360px) {
+
+    .players-counters {
+        gap: 5px;
+    }
+
+    .player-counter {
+        padding: 10px 3px;
+        min-height: 76px;
+    }
+
+    .player-counter-value {
+        font-size: 23px;
+    }
+
+    .player-counter-label {
+        font-size: 10px;
+    }
+
+    .player-row {
+        padding: 12px;
+    }
+
+    .player-name {
+        font-size: 14px;
+    }
+
+    .player-status {
+        font-size: 10px;
+        padding: 4px 7px;
+    }
+
+}
+
+
+/* =========================
+   ESCRITORIO
+========================= */
+
+@media (min-width: 768px) {
+
+    .players-section {
+        margin-top: 28px;
+        padding-top: 28px;
+    }
+
+    .players-title {
+        font-size: 18px;
+    }
+
+    .players-counters {
+        gap: 14px;
+    }
+
+    .player-counter {
+        min-height: 100px;
+    }
+
+    .player-counter-value {
+        font-size: 32px;
+    }
+
+    .player-counter-label {
+        font-size: 13px;
+    }
+
+    .players-filters {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+    }
+
+    .player-row {
+        padding: 18px;
+    }
+
+    .player-name {
+        font-size: 16px;
+    }
+
+    .player-status {
+        font-size: 12px;
+    }
+
+    .players-results-count,
+    .players-clear-filters {
+        font-size: 13px;
+    }
+
+}
+
+/* =========================================
+   14.6 - FICHA INDIVIDUAL DEL JUGADOR
+   ========================================= */
+
+
+/* Vista del listado */
+
+#playersListView {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+/* Nombre seleccionable en el listado */
+
+button.player-name {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--brand-card-accent);
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+button.player-name:hover {
+    text-decoration: none;
+}
+
+
+/* Contenedor de la ficha */
+
+.player-detail-view,
+.player-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* Botón volver */
+
+.player-detail-back {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--brand-card-accent);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.player-detail-back svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+
+/* Cabecera del jugador */
+
+.player-detail-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.player-detail-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #292929;
+    color: var(--brand-card-accent);
+}
+
+.player-detail-avatar svg {
+    width: 25px;
+    height: 25px;
+}
+
+.player-detail-identity {
+    flex: 1;
+    min-width: 100px;
+}
+
+.player-detail-identity h3 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 19px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.player-detail-identity p {
+    margin: 4px 0 0;
+    color: #B5B5B5;
+    font-size: 13px;
+}
+
+
+/* Tarjetas */
+
+.player-detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    padding: 16px;
+    background: #151515;
+    border: 1px solid #353535;
+    border-radius: 12px;
+}
+
+.player-detail-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--brand-card-accent);
+}
+
+.player-detail-card-heading svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.player-detail-card-heading h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+
+/* Datos personales */
+
+.player-personal-data {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 0;
+}
+
+.player-personal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.player-personal-field dt {
+    color: #B5B5B5;
+    font-size: 12px;
+}
+
+.player-personal-field dd {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Listado de equipos */
+
+.player-detail-teams {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.player-detail-teams:empty {
+    display: none;
+}
+
+.player-team-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px;
+    background: #1C1C1C;
+    border: 1px solid #404040;
+    border-radius: 10px;
+}
+
+.player-team-card.is-assigned {
+    border-color: var(--brand-card-accent);
+}
+
+
+/* Filas de asignación y capitanía */
+
+.player-team-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.player-team-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.player-team-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--brand-primary);
+    cursor: pointer;
+}
+
+.player-team-option input:disabled {
+    cursor: not-allowed;
+}
+
+.player-team-option:has(input:disabled) {
+    cursor: not-allowed;
+}
+
+.player-team-option input:disabled
+    + .player-team-option-text {
+    color: #888888;
+}
+
+.player-team-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: #FFFFFF;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.player-team-name {
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.player-team-type {
+    color: #B5B5B5;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* Ocupación de jugadores y capitanes */
+
+.player-team-occupancy {
+    flex-shrink: 0;
+    color: #B5B5B5;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.player-team-occupancy.is-full {
+    color: #FF7070;
+}
+
+.player-team-progress {
+    width: 100%;
+    height: 5px;
+    overflow: hidden;
+    background: #353535;
+    border-radius: 999px;
+}
+
+.player-team-progress-fill {
+    height: 100%;
+    max-width: 100%;
+    background: var(--brand-card-accent);
+    border-radius: inherit;
+    transition: width 0.2s ease;
+}
+
+.player-team-progress.is-full
+    .player-team-progress-fill {
+    background: #FF7070;
+}
+
+
+/* Mensajes de disponibilidad */
+
+.player-team-note {
+    margin: 0;
+    color: #B5B5B5;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.player-team-note.is-warning {
+    color: #FF7070;
+}
+
+.player-detail-empty {
+    padding: 16px;
+    background: #1C1C1C;
+    border-radius: 8px;
+    color: #B5B5B5;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* Botones de acciones */
+
+.player-detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.player-detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.player-detail-button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.player-detail-button-save {
+    background: var(--brand-primary);
+    color: var(--brand-on-primary);
+}
+
+.player-detail-button-delete {
+    background: transparent;
+    border-color: #FF7070;
+    color: #FF7070;
+}
+
+.player-detail-button:disabled {
+    background: #292929;
+    border-color: #404040;
+    color: #888888;
+    cursor: not-allowed;
+}
+
+
+/* Mensajes generales de la ficha */
+
+.player-detail-message {
+    margin: 0;
+    color: #B5B5B5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.player-detail-message:empty {
+    display: none;
+}
+
+.player-detail-message.error {
+    color: #FF7070;
+}
+
+.player-detail-message.success {
+    color: #70D98B;
+}
+
+
+/* Accesibilidad */
+
+.player-detail-back:focus-visible,
+.player-detail-button:focus-visible,
+button.player-name:focus-visible,
+.player-team-option input:focus-visible {
+    outline: 2px solid var(--brand-card-accent);
+    outline-offset: 4px;
+}
+
+
+/* Adaptación a pantallas grandes */
+
+@media (min-width: 768px) {
+
+    .player-detail-view,
+    .player-detail-content {
+        gap: 24px;
+    }
+
+    .player-detail-card {
+        padding: 24px;
+    }
+
+    .player-personal-data {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .player-detail-identity h3 {
+        font-size: 22px;
+    }
+
+    .player-detail-avatar {
+        width: 52px;
+        height: 52px;
+    }
+
+    .player-team-card {
+        padding: 18px;
+    }
+
+    .player-detail-actions {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .player-detail-actions
+        .player-detail-message {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* Reducir animaciones si el usuario lo solicita */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .player-team-progress-fill {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   ELIMINACIÓN DE JUGADORES
+   ========================================= */
+
+.private-layout {
+    --delete-color: #F87171;
+    --delete-background: #451A1A;
+    --delete-confirm: #B91C1C;
+    --delete-confirm-hover: #991B1B;
+    --delete-border-disabled: #404040;
+    --delete-text-disabled: #737373;
+    --delete-success: #70D98B;
+}
+
+/* Contenedor de eliminación */
+
+.player-delete-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Botón Eliminar jugador */
+
+.player-delete-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    background: transparent;
+    border: 1px solid var(--delete-color);
+    border-radius: 12px;
+
+    color: var(--delete-color);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.player-delete-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* Botón habilitado */
+
+.player-delete-button:not(:disabled):hover {
+    background-color: var(--delete-background);
+}
+
+.player-delete-button:not(:disabled):active {
+    background-color: #581C1C;
+}
+
+/* Botón deshabilitado */
+
+.player-delete-button:disabled {
+    background-color: #262626;
+    border-color: var(--delete-border-disabled);
+    color: var(--delete-text-disabled);
+
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Navegación mediante teclado */
+
+.player-delete-button:focus-visible {
+    outline: 2px solid var(--delete-color);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   MENSAJES DE ELIMINACIÓN
+   ========================================= */
+
+/* Motivo de deshabilitación */
+
+.player-delete-reason {
+    margin: 0;
+
+    color: #B5B5B5;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+/* Error de eliminación en la ficha */
+
+.player-delete-message {
+    margin: 0;
+    padding: 12px 14px;
+
+    background-color: var(--delete-background);
+    border: 1px solid #991B1B;
+    border-radius: 10px;
+
+    color: #FCA5A5;
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* Mensaje de operación en el listado */
+
+.players-action-message {
+    width: 100%;
+    margin: 12px 0;
+    padding: 14px 16px;
+
+    background-color: #163A24;
+    border: 1px solid #28633A;
+    border-radius: 10px;
+
+    color: var(--delete-success);
+    font-size: 14px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* Variante de error */
+
+.players-action-message.is-error {
+    background-color: var(--delete-background);
+    border-color: #991B1B;
+    color: #FCA5A5;
+}
+
+/* Variante informativa */
+
+.players-action-message.is-info {
+    background-color: #262626;
+    border-color: #404040;
+    color: #E5E5E5;
+}
+
+/* Respetar el atributo hidden */
+
+.player-delete-reason[hidden],
+.player-delete-message[hidden],
+.players-action-message[hidden],
+.player-delete-dialog-message[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   MODAL DE CONFIRMACIÓN DE ELIMINACIÓN
+   ========================================= */
+
+.player-delete-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 440px;
+
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    background-color: #1C1C1C;
+    border: 1px solid #404040;
+    border-radius: 16px;
+
+    color: #FFFFFF;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+}
+
+/* Mantener el modal oculto cuando está cerrado */
+
+.player-delete-dialog:not([open]) {
+    display: none;
+}
+
+/* Fondo oscurecido */
+
+.player-delete-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+/* Contenido del modal */
+
+.player-delete-dialog-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    padding: 24px;
+
+    text-align: center;
+}
+
+/* Icono de advertencia */
+
+.player-delete-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+
+    background-color: var(--delete-background);
+    border-radius: 50%;
+
+    color: var(--delete-color);
+}
+
+/* Título */
+
+.player-delete-dialog-title {
+    margin: 0;
+
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Descripción */
+
+.player-delete-dialog-description {
+    margin: 0;
+
+    color: #E5E5E5;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Datos del jugador */
+
+.player-delete-dialog-user {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+
+    background-color: #101010;
+    border: 1px solid #303030;
+    border-radius: 10px;
+}
+
+.player-delete-dialog-name {
+    margin: 0;
+
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.player-delete-dialog-email {
+    margin: 0;
+
+    color: #B5B5B5;
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Advertencia irreversible */
+
+.player-delete-dialog-warning {
+    margin: 0;
+
+    color: var(--delete-color);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Mensaje de operación */
+
+.player-delete-dialog-message {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+
+    background-color: #262626;
+    border: 1px solid #404040;
+    border-radius: 10px;
+
+    color: #E5E5E5;
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.player-delete-dialog-message.is-error {
+    background-color: var(--delete-background);
+    border-color: #991B1B;
+    color: #FCA5A5;
+}
+
+/* =========================================
+   BOTONES DEL MODAL
+   ========================================= */
+
+.player-delete-dialog-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 4px;
+}
+
+.player-delete-cancel-button,
+.player-delete-confirm-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Cancelar */
+
+.player-delete-cancel-button {
+    background-color: transparent;
+    border: 1px solid #525252;
+    color: #FFFFFF;
+}
+
+.player-delete-cancel-button:not(:disabled):hover {
+    background-color: #303030;
+    border-color: #737373;
+}
+
+/* Confirmar eliminación */
+
+.player-delete-confirm-button {
+    background-color: var(--delete-confirm);
+    border: 1px solid var(--delete-confirm);
+    color: #FFFFFF;
+}
+
+.player-delete-confirm-button:not(:disabled):hover {
+    background-color: var(--delete-confirm-hover);
+    border-color: var(--delete-confirm-hover);
+}
+
+/* Botones deshabilitados */
+
+.player-delete-cancel-button:disabled,
+.player-delete-confirm-button:disabled {
+    background-color: #262626;
+    border-color: #404040;
+    color: #737373;
+
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Accesibilidad mediante teclado */
+
+.player-delete-cancel-button:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+.player-delete-confirm-button:focus-visible {
+    outline: 2px solid var(--delete-color);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   ESTADO DE CARGA Y RESPONSIVE
+   ========================================= */
+
+/* Indicador de operación en curso */
+
+.player-delete-confirm-button.is-loading::before {
+    content: "";
+
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+
+    animation: player-delete-spin 0.8s linear infinite;
+}
+
+@keyframes player-delete-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Smartphones pequeños */
+
+@media (max-width: 360px) {
+    .player-delete-dialog {
+        width: calc(100% - 24px);
+    }
+
+    .player-delete-dialog-content {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .player-delete-dialog-title {
+        font-size: 20px;
+    }
+
+    .player-delete-dialog-actions {
+        gap: 8px;
+    }
+
+    .player-delete-cancel-button,
+    .player-delete-confirm-button {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+}
+
+/* Pantallas de escritorio */
+
+@media (min-width: 768px) {
+    .player-delete-dialog-content {
+        padding: 28px;
+        gap: 18px;
+    }
+
+    .player-delete-dialog-title {
+        font-size: 24px;
+    }
+}
+
+/* Respetar las preferencias de accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .player-delete-button,
+    .player-delete-cancel-button,
+    .player-delete-confirm-button {
+        transition: none;
+    }
+
+    .player-delete-confirm-button.is-loading::before {
+        animation: none;
+    }
+}
+
+/* =========================================
+   INVITACIÓN - DISTRIBUCIÓN HORIZONTAL
+   ========================================= */
+
+.invitation-card .invitation-main {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+}
+
+
+.invitation-card .invitation-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+
+.invitation-card .invitation-heading {
+
+    margin: 0;
+
+}
+
+
+.invitation-card .invitation-description {
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* =========================================
+   INVITACIÓN - BOTÓN COMPARTIR
+   ========================================= */
+
+.invitation-card .invitation-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: auto;
+
+    margin: 0;
+
+    padding: 0;
+
+    gap: 0;
+
+}
+
+
+.invitation-card #shareInvitationButton {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    flex-shrink: 0;
+
+    width: 60px;
+
+    min-width: 60px;
+
+    height: 60px;
+
+    min-height: 60px;
+
+    padding: 4px;
+
+    gap: 5px;
+
+    border-radius: 10px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+}
+
+
+.invitation-card #shareInvitationButton svg {
+
+    display: block;
+
+    width: 20px;
+
+    height: 20px;
+
+    flex-shrink: 0;
+
+}
+
+
+.invitation-card #shareInvitationButton span {
+
+    white-space: nowrap;
+
+}
+
+/* =========================================
+   INVITACIÓN - MENSAJES Y ELEMENTOS OCULTOS
+   ========================================= */
+
+.invitation-card .invitation-message:empty {
+
+    display: none;
+
+}
+
+
+.invitation-card [hidden] {
+
+    display: none !important;
+
+}
+
+
+.invitation-card .invitation-message:not(:empty) {
+
+    margin-top: 10px;
+
+}
+
+
+.invitation-card .invitation-closed-message:not([hidden]) {
+
+    margin-top: 10px;
+
+}
+
+/* =========================================
+   INVITACIÓN - PANTALLAS PEQUEÑAS
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    .invitation-card .invitation-main {
+
+        gap: 8px;
+
+    }
+
+
+    .invitation-card .invitation-info {
+
+        gap: 6px;
+
+    }
+
+}
+
+
+/* =========================================
+   INVITACIÓN - ESCRITORIO
+   ========================================= */
+
+@media (min-width: 768px) {
+
+    .invitation-card .invitation-main {
+
+        gap: 16px;
+
+    }
+
+
+    .invitation-card #shareInvitationButton {
+
+        width: 64px;
+
+        min-width: 64px;
+
+        height: 64px;
+
+        min-height: 64px;
+
+        font-size: 11px;
+
+    }
+
+
+    .invitation-card #shareInvitationButton svg {
+
+        width: 22px;
+
+        height: 22px;
+
+    }
+
+}
+
+/* =========================================
+   JUGADORES - AJUSTE DE ESPACIOS VERTICALES
+   ========================================= */
+
+
+/* SEPARACIÓN ENTRE INVITACIÓN Y LISTADO */
+
+#playersListView {
+
+    gap: 10px;
+
+}
+
+
+#playersListView .players-section {
+
+    margin-top: 0;
+
+    padding-top: 10px;
+
+    gap: 16px;
+
+}
+
+
+/* SEPARACIÓN ENTRE FILTROS Y RESULTADOS */
+
+#playersListView .players-content {
+
+    gap: 8px;
+
+}
+
+
+/* BARRA DE RESULTADOS */
+
+#playersListView .players-results-bar {
+
+    margin: 0;
+
+    padding: 0;
+
+    gap: 4px;
+
+}
+
+
+#playersListView .players-results-count {
+
+    margin: 0;
+
+}
+
+
+#playersListView .players-clear-filters {
+
+    padding: 0;
+
+}
+
+
+/* LISTADO DE JUGADORES */
+
+#playersListView .players-list {
+
+    margin-top: 0;
+
+}

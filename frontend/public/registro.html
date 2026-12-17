@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registro | Padel Roster</title>
+
+    <link rel="stylesheet"
+          href="/assets/css/styles.css">
+
+    <link rel="stylesheet"
+          href="/assets/css/registro.css">
+
+</head>
+
+<body class="registration-page">
+
+    <!-- CABECERA -->
+
+    <header class="header">
+
+        <a href="/" class="brand">
+
+            PADEL <span>ROSTER</span>
+
+        </a>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="registration-container">
+
+        <section class="registration-card">
+
+
+            <!-- IDENTIDAD DEL CLUB -->
+
+            <div class="registration-club">
+
+                <div id="clubLogo"
+                     class="registration-logo">
+
+                    PR
+
+                </div>
+
+                <h1 id="clubName">Cargando club...</h1>
+
+                <h2>Registro de jugadores</h2>
+
+                <p>
+
+                    Completa tus datos para formar
+                    parte del club.
+
+                </p>
+
+            </div>
+
+
+            <!-- MENSAJE DEL CLUB -->
+
+            <p id="clubMessage"
+               class="form-message"
+               role="status">
+            
+                Comprobando disponibilidad del registro...
+            
+            </p>
+
+
+            <!-- FORMULARIO DE REGISTRO -->
+
+            <form id="registroForm"
+                  class="auth-form registration-form"
+                  method="post"
+                  hidden>
+
+
+                <!-- NOMBRE -->
+
+                <div class="form-group">
+
+                    <label for="nombre">
+
+                        Nombre completo *
+
+                    </label>
+
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           placeholder="Nombre y apellidos"
+                           autocomplete="name"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+
+                <!-- APODO -->
+
+                <div class="form-group">
+
+                    <label for="apodo">
+
+                        Apodo
+
+                    </label>
+
+                    <input type="text"
+                           id="apodo"
+                           name="apodo"
+                           placeholder="Texto en la camiseta"
+                           autocomplete="nickname"
+                           maxlength="50">
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Correo electrónico *
+
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="tu@email.com"
+                           autocomplete="email"
+                           maxlength="255"
+                           required>
+
+                </div>
+
+
+                <!-- GÉNERO -->
+
+                <fieldset class="registration-fieldset">
+
+                    <legend>Género *</legend>
+
+                    <div class="registration-options">
+
+                        <label class="registration-option">
+
+                            <input type="radio"
+                                   name="genero"
+                                   value="masculino"
+                                   required>
+
+                            <span>Masculino</span>
+
+                        </label>
+
+                        <label class="registration-option">
+
+                            <input type="radio"
+                                   name="genero"
+                                   value="femenino"
+                                   required>
+
+                            <span>Femenino</span>
+
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- POSICIÓN PREFERIDA -->
+
+                <fieldset class="registration-fieldset">
+
+                    <legend>Posición preferida *</legend>
+
+                    <div class="registration-options">
+
+                        <label class="registration-option">
+
+                            <input type="radio"
+                                   name="posicion_preferida"
+                                   value="derecha"
+                                   required>
+
+                            <span>Derecha</span>
+
+                        </label>
+
+                        <label class="registration-option">
+
+                            <input type="radio"
+                                   name="posicion_preferida"
+                                   value="reves"
+                                   required>
+
+                            <span>Revés</span>
+
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- CONTRASEÑA -->
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        Contraseña *
+
+                    </label>
+
+                    <div class="password-container">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Mínimo 8 caracteres"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+
+                        <button type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-controls="password">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMAR CONTRASEÑA -->
+
+                <div class="form-group">
+
+                    <label for="confirmar_password">
+
+                        Confirmar contraseña *
+
+                    </label>
+
+                    <div class="password-container">
+
+                        <input type="password"
+                               id="confirmar_password"
+                               name="confirmar_password"
+                               placeholder="Repite tu contraseña"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+
+                        <button type="button"
+                                id="toggleConfirmPassword"
+                                class="toggle-password"
+                                aria-controls="confirmar_password">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CAMPOS OBLIGATORIOS -->
+
+                <p class="required-fields">
+
+- Campos obligatorios
+
+                </p>
+
+
+                <!-- INFORMACIÓN SOBRE VALIDACIÓN -->
+
+                <div class="registration-info">
+
+                    <svg class="registration-info-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="10"/>
+
+                        <path d="M12 11V16"/>
+
+                        <path d="M12 8H12.01"/>
+
+                    </svg>
+
+                    <p>
+
+                        Una vez registrado, el administrador
+                        del club deberá asignarte a un equipo
+                        para activar tu perfil.
+
+                    </p>
+
+                </div>
+
+
+                <!-- BOTÓN DE REGISTRO -->
+
+                <button type="submit"
+                        id="registroButton"
+                        class="btn-primary"
+                        disabled>
+
+                    Registrarme
+
+                </button>
+
+
+                <!-- MENSAJES DEL FORMULARIO -->
+
+                <p id="registroMessage"
+                   class="form-message"
+                   role="status"></p>
+
+
+            </form>
+
+            <!-- REGISTRO COMPLETADO -->
+
+            <section id="registroSuccess"
+                    class="registration-success"
+                    role="status"
+                    hidden>
+
+                <div class="registration-success-icon">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="10"/>
+
+                        <path d="M7 12L10 15L17 8"/>
+
+                    </svg>
+
+                </div>
+
+                <h2>¡Registro completado!</h2>
+
+                <p id="successMessage"></p>
+
+                <div class="registration-info">
+
+                    <p>
+
+                        Tu perfil está pendiente de validación.
+                        El administrador de tu club deberá
+                        asignarte a un equipo para activarlo.
+
+                    </p>
+
+                </div>
+
+                <p>
+
+                    Ya puedes iniciar sesión con tu correo
+                    electrónico y contraseña.
+
+                </p>
+
+                <a href="/login.html"
+                class="btn-primary">
+
+                    Iniciar sesión
+
+                </a>
+
+            </section>
+            
+            <!-- ENLACE AL LOGIN -->
+
+            <p  id="registrationLogin"
+                class="registration-login">
+
+                ¿Ya tienes una cuenta?
+
+                <a href="/login.html">
+
+                    Iniciar sesión
+
+                </a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer">
+
+        <p>&copy; 2026 Padel Roster</p>
+
+    </footer>
+
+    <script src="/assets/js/branding.js"></script>
+    <script src="/assets/js/registro.js"></script>
+
+</body>
+
+</html>

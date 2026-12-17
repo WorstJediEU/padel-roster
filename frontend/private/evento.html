@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   viewport-fit=cover">
+
+    <title>Evento | Padel Roster</title>
+
+    <link rel="stylesheet"
+          href="/assets/css/styles.css">
+
+    <link rel="stylesheet"
+          href="/assets/css/layout.css">
+
+    <link rel="stylesheet"
+          href="/assets/css/evento.css">
+
+</head>
+
+<body class="private-layout" data-page="calendario">
+
+    <!-- CABECERA PRIVADA -->
+
+    <header id="privateHeader"
+            class="private-header">
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="private-main">
+
+        <div class="dashboard-container evento-container">
+
+            <p id="pageMessage"
+               class="form-message"
+               role="status">
+
+                Cargando información...
+
+            </p>
+
+            <div id="pageContent" hidden>
+
+                <!-- VOLVER AL CALENDARIO -->
+
+                <a id="eventoVolver"
+                   class="evento-volver"
+                   href="/calendario">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M19 12H5"/>
+                        <path d="M12 19L5 12L12 5"/>
+
+                    </svg>
+
+                    Volver al calendario
+
+                </a>
+
+
+                <!-- ESTADO DE CARGA -->
+
+                <p id="eventoCargando"
+                   class="evento-mensaje"
+                   role="status"
+                   hidden>
+
+                    Cargando evento...
+
+                </p>
+
+
+                <!-- ERROR DE CONSULTA -->
+
+                <div id="eventoError"
+                     class="evento-bloque"
+                     hidden>
+
+                    <p id="eventoErrorTexto"
+                       class="evento-mensaje"
+                       role="alert">
+                    </p>
+
+                    <button id="eventoReintentar"
+                            class="evento-boton"
+                            type="button"
+                            hidden>
+
+                        Reintentar
+
+                    </button>
+
+                </div>
+
+
+                <!-- FICHA DEL EVENTO -->
+
+                <div id="eventoFicha" hidden>
+
+                    <!-- INFORMACIÓN GENERAL -->
+
+                    <section class="evento-bloque"
+                             aria-labelledby="eventoTitulo">
+
+                        <div class="evento-cabecera">
+
+                            <span id="eventoTipo"
+                                  class="evento-tipo">
+                            </span>
+
+                            <span id="eventoEstado"
+                                  class="evento-estado">
+                            </span>
+
+                        </div>
+
+                        <h1 id="eventoTitulo"></h1>
+
+                        <dl class="evento-datos">
+
+                            <div class="evento-dato">
+
+                                <dt>Fecha</dt>
+
+                                <dd id="eventoFecha"></dd>
+
+                            </div>
+
+                            <div class="evento-dato">
+
+                                <dt>Hora</dt>
+
+                                <dd id="eventoHora"></dd>
+
+                            </div>
+
+                            <div class="evento-dato">
+
+                                <dt>Ubicación</dt>
+
+                                <dd id="eventoUbicacion"></dd>
+
+                            </div>
+
+                            <div class="evento-dato">
+
+                                <dt>Equipos</dt>
+
+                                <dd>
+
+                                    <ul id="eventoEquipos"
+                                        class="evento-equipos">
+                                    </ul>
+
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+                        <!-- ACCIONES DE GESTIÓN DEL EVENTO -->
+
+                        <div id="eventoAccionesGestion"
+                             class="evento-acciones-gestion"
+                             hidden>
+
+                            <!-- EDITAR EVENTO -->
+
+                            <button id="eventoEditar"
+                                    class="evento-accion evento-accion-secundaria"
+                                    type="button"
+                                    disabled
+                                    hidden>
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="M12 20H21"/>
+
+                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/>
+
+                                </svg>
+
+                                Editar evento
+
+                            </button>
+
+
+                            <!-- ELIMINAR EVENTO -->
+
+                            <button id="eventoEliminar"
+                                    class="evento-accion evento-accion-peligro"
+                                    type="button"
+                                    disabled
+                                    hidden>
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="M3 6h18"/>
+
+                                    <path d="M19 6v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6"/>
+
+                                    <path d="M8 6V3h8v3"/>
+
+                                    <path d="M10 10v7"/>
+
+                                    <path d="M14 10v7"/>
+
+                                </svg>
+
+                                Eliminar evento
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- PARTICIPANTES -->
+
+                    <section class="evento-bloque"
+                             aria-labelledby="eventoParticipantesTitulo">
+
+                        <div class="evento-cabecera">
+
+                            <h2 id="eventoParticipantesTitulo">
+
+                                Participantes
+
+                            </h2>
+
+                            <span id="eventoParticipantesTotal"
+                                  class="evento-participantes-total">
+                            </span>
+
+                        </div>
+
+                        <div id="eventoOcupacion"
+                             class="evento-barra"
+                             role="progressbar"
+                             aria-label="Ocupación del evento"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuenow="0">
+
+                            <div id="eventoOcupacionProgreso"
+                                 class="evento-barra-progreso">
+                            </div>
+
+                        </div>
+
+                        <p id="eventoPlazas"
+                           class="evento-mensaje">
+                        </p>
+
+                        <p id="eventoInscrito"
+                           class="evento-inscrito"
+                           hidden>
+                        </p>
+
+                        <p id="eventoParticipantesVacio"
+                           class="evento-mensaje"
+                           hidden>
+
+                            Todavía no hay jugadores inscritos.
+
+                        </p>
+
+                        <ul id="eventoParticipantesLista"
+                            class="evento-participantes-lista">
+                        </ul>
+
+                        <!-- MENSAJES DE OPERACIONES SOBRE PARTICIPANTES -->
+
+                        <div id="eventoOperacionMensaje"
+                            class="evento-operacion-mensaje"
+                            hidden>
+
+                            <p id="eventoOperacionTexto"
+                            class="evento-operacion-texto">
+                            </p>
+
+                        </div>
+
+                        <!-- ANUNCIO ACCESIBLE DE OPERACIONES -->
+
+                        <div id="eventoOperacionAnuncio"
+                            class="evento-solo-lectores"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true">
+                        </div>
+
+                        <!-- ACCIONES DE INSCRIPCIÓN -->
+
+                        <div id="eventoAccionesInscripcion"
+                             class="evento-acciones-inscripcion"
+                             hidden>
+
+                            <!-- INSCRIBIRME -->
+
+                            <button id="eventoInscribirme"
+                                    class="evento-accion evento-accion-principal"
+                                    type="button"
+                                    disabled
+                                    hidden>
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+
+                                    <circle cx="9"
+                                            cy="7"
+                                            r="4"/>
+
+                                    <path d="M19 8v6"/>
+
+                                    <path d="M16 11h6"/>
+
+                                </svg>
+
+                                Inscribirme
+
+                            </button>
+
+
+                            <!-- CANCELAR INSCRIPCIÓN -->
+
+                            <button id="eventoCancelarInscripcion"
+                                    class="evento-accion evento-accion-peligro"
+                                    type="button"
+                                    disabled
+                                    hidden>
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+
+                                    <circle cx="9"
+                                            cy="7"
+                                            r="4"/>
+
+                                    <path d="M16 11h6"/>
+
+                                </svg>
+
+                                Cancelar inscripción
+
+                            </button>
+
+
+                            <!-- MENSAJE DE DISPONIBILIDAD -->
+
+                            <p id="eventoInscripcionAviso"
+                               class="evento-inscripcion-aviso"
+                               hidden>
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- OBSERVACIONES -->
+
+                    <section id="eventoObservacionesBloque"
+                             class="evento-bloque"
+                             aria-labelledby="eventoObservacionesTitulo"
+                             hidden>
+
+                        <h2 id="eventoObservacionesTitulo">
+
+                            Observaciones
+
+                        </h2>
+
+                        <p id="eventoObservaciones"
+                           class="evento-observaciones">
+                        </p>
+
+                    </section>
+
+
+                    
+
+                </div>
+
+            </div>
+
+            <!-- VENTANA DE CONFIRMACIÓN -->
+
+            <dialog id="eventoConfirmacion"
+                    class="evento-confirmacion"
+                    aria-labelledby="eventoConfirmacionTitulo"
+                    aria-describedby="eventoConfirmacionTexto eventoConfirmacionAviso">
+
+                <div class="evento-confirmacion-contenido">
+
+                    <!-- CABECERA -->
+
+                    <div class="evento-confirmacion-cabecera">
+
+                        <div class="evento-confirmacion-icono"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M10.3 3.9 2.1 18a2 2 0 0 0 1.7 3h16.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+
+                                <path d="M12 9v4"/>
+
+                                <path d="M12 17h.01"/>
+
+                            </svg>
+
+                        </div>
+
+                        <button id="eventoConfirmacionCerrar"
+                                class="evento-confirmacion-cerrar"
+                                type="button"
+                                aria-label="Cerrar confirmación">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M18 6 6 18"/>
+
+                                <path d="M6 6l12 12"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- TÍTULO -->
+
+                    <h2 id="eventoConfirmacionTitulo"
+                        class="evento-confirmacion-titulo">
+
+                        Confirmar acción
+
+                    </h2>
+
+
+                    <!-- DESCRIPCIÓN -->
+
+                    <p id="eventoConfirmacionTexto"
+                       class="evento-confirmacion-texto">
+                    </p>
+
+
+                    <!-- AVISO ADICIONAL -->
+
+                    <p id="eventoConfirmacionAviso"
+                       class="evento-confirmacion-aviso"
+                       hidden>
+                    </p>
+
+
+                    <!-- ACCIONES -->
+
+                    <div class="evento-confirmacion-acciones">
+
+                        <button id="eventoConfirmacionAceptar"
+                                class="evento-accion evento-confirmacion-aceptar"
+                                type="button"
+                                disabled>
+
+                            Confirmar
+
+                        </button>
+
+                        <button id="eventoConfirmacionVolver"
+                                class="evento-accion evento-confirmacion-volver"
+                                type="button"
+                                autofocus>
+
+                            Volver
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </dialog>
+
+        </div>
+
+    </main>
+
+
+    <!-- NAVEGACIÓN INFERIOR -->
+
+    <nav id="bottomNav"
+         class="bottom-nav"
+         aria-label="Navegación principal">
+    </nav>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/assets/js/branding.js"></script>
+
+    <script src="/assets/js/layout.js"></script>
+
+    <script src="/assets/js/evento.js"></script>
+
+</body>
+
+</html>

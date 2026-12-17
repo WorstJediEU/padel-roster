@@ -1,0 +1,1551 @@
+/* ========================================
+   VARIABLES DEL CALENDARIO
+======================================== */
+
+.calendario-container {
+
+    --calendario-superficie: #1C1C1C;
+    --calendario-superficie-secundaria: #252525;
+    --calendario-campo-fondo: #181818;
+    --calendario-borde: #383838;
+    --calendario-borde-campo: #444444;
+
+    --calendario-texto: #FFFFFF;
+    --calendario-texto-secundario: #B5B5B5;
+
+    --calendario-exito: #70D98B;
+    --calendario-error: #FF7070;
+    --calendario-pendiente: #E9C46A;
+
+    --calendario-radio: 12px;
+
+    color-scheme: dark;
+
+    max-width: 900px;
+    padding: 24px 16px;
+
+}
+
+
+/* ========================================
+   ESTRUCTURA PRINCIPAL
+======================================== */
+
+.calendario-container #pageContent {
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+}
+
+.calendario-container #pageMessage {
+
+    padding: 24px 0;
+
+}
+
+.calendario-container button,
+.calendario-container input,
+.calendario-container select,
+.calendario-container textarea {
+
+    font-family: inherit;
+
+}
+
+.calendario-container button {
+
+    cursor: pointer;
+
+}
+
+.calendario-container button:disabled {
+
+    cursor: not-allowed;
+
+}
+
+.calendario-container button:focus-visible,
+.calendario-container a:focus-visible,
+.calendario-container input:focus-visible,
+.calendario-container select:focus-visible,
+.calendario-container textarea:focus-visible {
+
+    outline: 2px solid var(--brand-content);
+    outline-offset: 3px;
+
+}
+
+
+/* ========================================
+   CABECERA DEL CALENDARIO
+======================================== */
+
+.calendario-cabecera h1 {
+
+    color: var(--brand-content);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+
+}
+
+
+/* ========================================
+   GESTIÓN DEL CALENDARIO
+======================================== */
+
+.calendario-gestion {
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+}
+
+
+/* ========================================
+   ACORDEONES
+======================================== */
+
+.calendario-acordeon {
+
+    background-color: var(--calendario-superficie);
+
+    border: 1px solid var(--calendario-borde);
+    border-radius: var(--calendario-radio);
+
+}
+
+.calendario-acordeon-toggle {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 64px;
+
+    padding: 16px;
+
+    background: transparent;
+    color: var(--brand-card-accent);
+
+    border: none;
+    border-radius: var(--calendario-radio);
+
+    text-align: left;
+
+}
+
+.calendario-acordeon-toggle:not(:disabled):hover {
+
+    background-color: rgba(128, 128, 128, 0.08);
+
+}
+
+.calendario-acordeon-icono {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+}
+
+.calendario-acordeon-icono svg {
+
+    width: 100%;
+    height: 100%;
+
+}
+
+.calendario-acordeon-titulo {
+
+    flex: 1;
+
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;
+
+}
+
+.calendario-acordeon-flecha {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease;
+
+}
+
+.calendario-acordeon-flecha svg {
+
+    width: 100%;
+    height: 100%;
+
+}
+
+.calendario-acordeon-toggle[aria-expanded="true"]
+.calendario-acordeon-flecha {
+
+    transform: rotate(180deg);
+
+}
+
+.calendario-acordeon-panel {
+
+    padding: 20px 16px;
+
+    border-top: 1px solid var(--calendario-borde);
+
+}
+
+/* ========================================
+   FORMULARIO DE CREACIÓN
+======================================== */
+
+.calendario-formulario {
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+.calendario-campo {
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+.calendario-campo label,
+.calendario-equipos legend {
+
+    color: var(--calendario-texto);
+
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;
+
+}
+
+.calendario-container .campo-opcional {
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 12px;
+    font-weight: normal;
+
+}
+
+
+/* ========================================
+   CAMPOS DEL FORMULARIO
+======================================== */
+
+.calendario-campo input,
+.calendario-campo select,
+.calendario-campo textarea {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 12px;
+
+    background-color: var(--calendario-campo-fondo);
+    color: var(--calendario-texto);
+
+    border: 1px solid var(--calendario-borde-campo);
+    border-radius: 8px;
+
+    font-size: 16px;
+    line-height: 1.4;
+
+}
+
+.calendario-campo input::placeholder,
+.calendario-campo textarea::placeholder {
+
+    color: #999999;
+
+}
+
+.calendario-campo input:disabled,
+.calendario-campo select:disabled,
+.calendario-campo textarea:disabled {
+
+    opacity: 0.6;
+    cursor: not-allowed;
+
+}
+
+.calendario-campo textarea {
+
+    min-height: 100px;
+    resize: vertical;
+
+}
+
+.calendario-campo select option {
+
+    background-color: var(--calendario-campo-fondo);
+    color: var(--calendario-texto);
+
+}
+
+.calendario-campo select option:disabled {
+
+    color: #888888;
+
+}
+
+.calendario-campo input[type="date"],
+.calendario-campo input[type="time"] {
+
+    max-width: 100%;
+
+}
+
+
+/* ========================================
+   CAMPOS EN FILA
+======================================== */
+
+.calendario-campos-fila {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 12px;
+
+}
+
+
+/* ========================================
+   SELECCIÓN DE EQUIPOS
+======================================== */
+
+.calendario-equipos {
+
+    min-width: 0;
+
+    border: none;
+
+}
+
+.calendario-equipos legend {
+
+    margin-bottom: 8px;
+
+}
+
+.calendario-ayuda {
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+}
+
+.calendario-equipos-lista {
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-top: 12px;
+
+}
+
+.calendario-equipo-opcion {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 48px;
+
+    padding: 12px;
+
+    background-color: var(--calendario-campo-fondo);
+
+    border: 1px solid var(--calendario-borde);
+    border-radius: 8px;
+
+    cursor: pointer;
+
+}
+
+.calendario-equipo-opcion:has(input:checked) {
+
+    border-color: var(--brand-card-accent);
+
+    background-color: rgba(128, 128, 128, 0.08);
+
+}
+
+.calendario-equipo-opcion:has(input:disabled) {
+
+    opacity: 0.6;
+    cursor: not-allowed;
+
+}
+
+.calendario-equipo-opcion input[type="checkbox"] {
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--brand-primary);
+
+    cursor: inherit;
+
+}
+
+.calendario-equipo-nombre {
+
+    flex: 1;
+    min-width: 0;
+
+    color: var(--calendario-texto);
+
+    font-size: 14px;
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+
+}
+
+.calendario-equipo-tipo {
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 12px;
+
+}
+
+#eventoEquiposMensaje {
+
+    margin-top: 10px;
+
+}
+
+
+/* ========================================
+   BOTONES
+======================================== */
+
+.calendario-boton-principal,
+.calendario-boton-secundario {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.4;
+
+}
+
+.calendario-boton-principal {
+
+    width: 100%;
+
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+
+    border: 1px solid var(--brand-primary);
+
+}
+
+.calendario-boton-principal:not(:disabled):hover {
+
+    filter: brightness(0.92);
+
+}
+
+.calendario-boton-secundario {
+
+    background-color: transparent;
+    color: var(--brand-content);
+
+    border: 1px solid var(--calendario-borde-campo);
+
+}
+
+.calendario-boton-secundario:not(:disabled):hover {
+
+    background-color: rgba(128, 128, 128, 0.12);
+
+}
+
+.calendario-boton-principal:disabled,
+.calendario-boton-secundario:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+
+}
+
+
+/* ========================================
+   FILTROS DEL CALENDARIO
+======================================== */
+
+.calendario-filtros {
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+}
+
+.calendario-filtros h2,
+.calendario-eventos h2 {
+
+    color: var(--calendario-texto);
+
+    font-size: 18px;
+    font-weight: bold;
+
+}
+
+/* ========================================
+   FILTROS POR ÁMBITO
+======================================== */
+
+.calendario-ambito {
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+.calendario-filtros-ambito {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+}
+
+.calendario-filtro-ambito {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 12px 8px;
+
+    background-color:
+        var(--calendario-superficie-secundaria);
+
+    color: var(--calendario-texto);
+
+    border: 1px solid var(--calendario-borde);
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;
+
+    text-align: center;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+
+}
+
+.calendario-filtro-ambito svg {
+
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+}
+
+.calendario-filtro-ambito span {
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.calendario-filtro-ambito.activo {
+
+    background-color: var(--brand-primary);
+
+    color: var(--brand-on-primary);
+
+    border-color: var(--brand-primary);
+
+}
+
+.calendario-filtro-ambito:not(.activo):not(:disabled):hover {
+
+    border-color: var(--brand-card-accent);
+
+}
+
+.calendario-filtro-ambito:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+/* ========================================
+   FILTROS POR TIPO
+======================================== */
+
+.calendario-filtros-tipo {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 6px;
+
+}
+
+.calendario-filtro-tipo {
+
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 10px 4px;
+
+    background-color:
+        var(--calendario-superficie-secundaria);
+
+    color: var(--calendario-texto);
+
+    border: 1px solid var(--calendario-borde);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    text-align: center;
+
+}
+
+.calendario-filtro-tipo.activo {
+
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+
+    border-color: var(--brand-primary);
+
+}
+
+.calendario-filtro-tipo:not(.activo):not(:disabled):hover {
+
+    border-color: var(--brand-card-accent);
+
+}
+
+.calendario-filtro-tipo:disabled {
+
+    opacity: 0.6;
+
+}
+
+
+/* ========================================
+   CABECERA DEL LISTADO
+======================================== */
+
+.calendario-eventos {
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+}
+
+.calendario-eventos-cabecera {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+}
+
+.calendario-total-eventos {
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 13px;
+
+}
+
+
+/* ========================================
+   LISTADO DE EVENTOS
+======================================== */
+
+.calendario-lista {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 12px;
+
+}
+
+
+/* ========================================
+   TARJETA INDIVIDUAL
+======================================== */
+
+.calendario-evento {
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 16px;
+
+    background-color: var(--calendario-superficie);
+    color: var(--calendario-texto);
+
+    border: 1px solid var(--calendario-borde);
+    border-radius: var(--calendario-radio);
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+
+}
+
+.calendario-evento:hover {
+
+    border-color: var(--brand-card-accent);
+
+    background-color:
+        var(--calendario-superficie-secundaria);
+
+}
+
+.calendario-evento:active {
+
+    background-color:
+        var(--calendario-superficie-secundaria);
+
+}
+
+
+/* ========================================
+   CABECERA DE LA TARJETA
+======================================== */
+
+.calendario-evento-cabecera {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    min-width: 0;
+
+}
+
+
+/* ========================================
+   BLOQUE DE FECHA
+======================================== */
+
+.calendario-evento-fecha {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+
+    width: 52px;
+    min-height: 78px;
+
+    flex-shrink: 0;
+
+    padding: 8px 4px;
+
+    background-color:
+        var(--calendario-superficie-secundaria);
+
+    border-radius: 8px;
+
+}
+
+.calendario-evento-dia-semana {
+
+    color: var(--brand-card-accent);
+
+    font-size: 11px;
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+}
+
+.calendario-evento-dia {
+
+    color: var(--calendario-texto);
+
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.1;
+
+}
+
+.calendario-evento-mes {
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+}
+
+
+/* ========================================
+   INFORMACIÓN DEL EVENTO
+======================================== */
+
+.calendario-evento-informacion {
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.calendario-evento-meta {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+
+}
+
+.calendario-evento-tipo {
+
+    color: var(--brand-card-accent);
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+
+    text-transform: uppercase;
+
+}
+
+.calendario-evento-titulo {
+
+    color: var(--calendario-texto);
+
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ========================================
+   ESTADOS DEL EVENTO
+======================================== */
+
+.calendario-evento-estado {
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    white-space: nowrap;
+
+}
+
+.calendario-evento-estado.pendiente {
+
+    background-color: #3B321B;
+    color: var(--calendario-pendiente);
+
+}
+
+.calendario-evento-estado.completo {
+
+    background-color: #3D2020;
+    color: var(--calendario-error);
+
+}
+
+.calendario-evento-estado.realizado {
+
+    background-color: #303030;
+    color: #CCCCCC;
+
+}
+
+
+/* ========================================
+   HORA, UBICACIÓN Y EQUIPOS
+======================================== */
+
+.calendario-evento-detalles {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 6px 12px;
+
+}
+
+.calendario-evento-dato {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+
+    min-width: 0;
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 13px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+}
+
+.calendario-evento-dato svg {
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    margin-top: 1px;
+
+}
+
+.calendario-evento-equipos {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+
+    min-width: 0;
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 13px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+}
+
+.calendario-evento-equipos svg {
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    margin-top: 1px;
+
+}
+
+
+/* ========================================
+   OCUPACIÓN DEL EVENTO
+======================================== */
+
+.calendario-evento-ocupacion {
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+}
+
+.calendario-evento-ocupacion-cabecera {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+}
+
+.calendario-evento-ocupacion-label {
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 12px;
+
+}
+
+.calendario-evento-ocupacion-total {
+
+    color: var(--calendario-texto);
+
+    font-size: 14px;
+    font-weight: bold;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* ========================================
+   BARRA DE OCUPACIÓN
+======================================== */
+
+.calendario-evento-barra {
+
+    width: 100%;
+    height: 7px;
+
+    overflow: hidden;
+
+    background-color: #404040;
+
+    border-radius: 20px;
+
+}
+
+.calendario-evento-barra-progreso {
+
+    display: block;
+
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+
+    background-color: var(--brand-primary);
+
+    border-radius: inherit;
+
+    transition: width 0.25s ease;
+
+}
+
+.calendario-evento.realizado
+.calendario-evento-barra-progreso {
+
+    background-color: #888888;
+
+}
+
+
+/* ========================================
+   PIE DE LA TARJETA
+======================================== */
+
+.calendario-evento-pie {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-width: 0;
+
+}
+
+.calendario-evento-plazas {
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 12px;
+    line-height: 1.4;
+
+}
+
+.calendario-evento-inscrito {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--calendario-exito);
+
+    font-size: 12px;
+    font-weight: bold;
+
+}
+
+.calendario-evento-inscrito svg {
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+}
+
+.calendario-evento-flecha {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    margin-left: auto;
+
+    flex-shrink: 0;
+
+    color: var(--calendario-texto-secundario);
+
+}
+
+.calendario-evento-flecha svg {
+
+    width: 100%;
+    height: 100%;
+
+}
+
+
+/* ========================================
+   MENSAJES DEL CALENDARIO
+======================================== */
+
+.calendario-mensaje,
+.calendario-vacio {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-height: 150px;
+
+    padding: 24px 16px;
+
+    background-color: var(--calendario-superficie);
+
+    border: 1px solid var(--calendario-borde);
+    border-radius: var(--calendario-radio);
+
+    text-align: center;
+
+}
+
+.calendario-mensaje {
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 14px;
+    line-height: 1.5;
+
+}
+
+#calendarioErrorTexto {
+
+    color: var(--calendario-error);
+
+}
+
+.calendario-vacio svg {
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--calendario-texto-secundario);
+
+}
+
+.calendario-vacio h3 {
+
+    color: var(--calendario-texto);
+
+    font-size: 17px;
+
+}
+
+.calendario-vacio p {
+
+    max-width: 320px;
+
+    color: var(--calendario-texto-secundario);
+
+    font-size: 14px;
+    line-height: 1.5;
+
+}
+
+
+/* ========================================
+   MENSAJES DE FORMULARIO Y FILTROS
+======================================== */
+
+.calendario-container .form-message {
+
+    overflow-wrap: anywhere;
+
+}
+
+#calendarioFiltrosMensaje {
+
+    text-align: left;
+
+}
+
+
+/* ========================================
+   SMARTPHONES ESTRECHOS
+======================================== */
+
+@media (max-width: 359px) {
+
+    .calendario-container {
+
+        padding: 20px 12px;
+
+    }
+
+    .calendario-campos-fila {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .calendario-filtro-tipo {
+
+        font-size: 12px;
+
+    }
+
+    .calendario-evento {
+
+        padding: 12px;
+
+    }
+
+    .calendario-evento-cabecera {
+
+        gap: 10px;
+
+    }
+
+    .calendario-evento-fecha {
+
+        width: 44px;
+
+    }
+
+    .calendario-evento-titulo {
+
+        font-size: 16px;
+
+    }
+
+    .calendario-filtros-ambito {
+
+        gap: 6px;
+
+    }
+
+    .calendario-filtro-ambito {
+
+        gap: 6px;
+
+        padding: 10px 6px;
+
+        font-size: 12px;
+
+    }
+
+    .calendario-filtro-ambito svg {
+
+        width: 16px;
+        height: 16px;
+
+    }
+
+}
+
+
+/* ========================================
+   TABLETS Y ORDENADORES
+======================================== */
+
+@media (min-width: 768px) {
+
+    .calendario-container {
+
+        padding: 32px 40px;
+
+    }
+
+    .calendario-container #pageContent {
+
+        gap: 28px;
+
+    }
+
+    .calendario-cabecera h1 {
+
+        font-size: 38px;
+
+    }
+
+    .calendario-acordeon-toggle {
+
+        padding: 20px;
+
+    }
+
+    .calendario-acordeon-panel {
+
+        padding: 24px;
+
+    }
+
+    .calendario-acordeon-titulo {
+
+        font-size: 15px;
+
+    }
+
+    .calendario-filtros-tipo {
+
+        gap: 12px;
+
+    }
+
+    .calendario-filtro-tipo {
+
+        font-size: 14px;
+
+    }
+
+    .calendario-campos-fila {
+
+        gap: 16px;
+
+    }
+
+    .calendario-lista {
+
+        gap: 16px;
+
+    }
+
+    .calendario-evento {
+
+        padding: 20px;
+
+    }
+
+    .calendario-evento-fecha {
+
+        width: 64px;
+        min-height: 88px;
+
+    }
+
+    .calendario-evento-dia {
+
+        font-size: 30px;
+
+    }
+
+    .calendario-evento-titulo {
+
+        font-size: 19px;
+
+    }
+
+    .calendario-evento-tipo {
+
+        font-size: 11px;
+
+    }
+
+    .calendario-evento-dato,
+    .calendario-evento-equipos {
+
+        font-size: 14px;
+
+    }
+
+    .calendario-filtros-ambito {
+
+        gap: 12px;
+
+    }
+
+    .calendario-filtro-ambito {
+
+        min-height: 52px;
+
+        font-size: 15px;
+
+    }
+
+    .calendario-filtro-ambito svg {
+
+        width: 20px;
+        height: 20px;
+
+    }
+
+}
+
+
+/* ========================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .calendario-container *,
+    .calendario-container *::before,
+    .calendario-container *::after {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* ========================================
+   CONFIRMACIÓN DE CREACIÓN DE EVENTOS
+======================================== */
+
+.calendario-confirmacion {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 14px 16px;
+
+    border: 1px solid #70D98B;
+
+    border-radius: 12px;
+
+    background-color: rgba(112, 217, 139, 0.06);
+
+}
+
+
+.calendario-confirmacion-texto {
+
+    margin: 0;
+
+    color: #70D98B;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+}
+
+
+.calendario-confirmacion-aviso {
+
+    margin: 0;
+
+    color: #E9C46A;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+}
+
+
+.calendario-confirmacion[hidden],
+
+.calendario-confirmacion-aviso[hidden] {
+
+    display: none;
+
+}
